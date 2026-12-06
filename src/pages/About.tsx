@@ -80,7 +80,7 @@ export default function About() {
             Reset all progress
           </button>
         )}
-        <p className="mt-4 text-xs text-ink-faint">Historia v0.2.0 — paths, guides, and your own server.</p>
+        <p className="mt-4 text-xs text-ink-faint">Historia v0.3.0 — paths, guides, and your own server.</p>
       </div>
     </div>
   )
