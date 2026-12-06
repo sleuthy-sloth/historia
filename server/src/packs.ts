@@ -28,7 +28,7 @@ export function checkPackIdUniqueness(pack: Pack): string[] {
   const errors: string[] = []
   const seen = (label: string, ids: string[]) => {
     const dupes = ids.filter((id, i) => ids.indexOf(id) !== i)
-    for (const dupe of [...new Set(dupes)]) {
+    for (const dupe of new Set(dupes)) {
       errors.push(`duplicate ${label} id: ${dupe}`)
     }
   }

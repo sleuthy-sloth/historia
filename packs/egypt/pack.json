@@ -43,23 +43,23 @@
             {
               "events": [
                 {
-                  "label": "Narmer unifies the Two Lands",
+                  "label": "Upper and Lower Egypt are separate kingdoms",
+                  "year": "before 3100 BCE"
+                },
+                {
+                  "label": "Narmer unites the Two Lands",
                   "year": "around 3100 BCE"
                 },
                 {
-                  "label": "The Old Kingdom begins",
-                  "year": "2686 BCE"
+                  "label": "The double crown joins the north and the south",
+                  "year": "around 3100 BCE"
                 },
                 {
-                  "label": "The Step Pyramid of Djoser is built",
-                  "year": "around 2670 BCE"
-                },
-                {
-                  "label": "The Great Pyramid of Khufu is built",
-                  "year": "around 2560 BCE"
+                  "label": "Egypt becomes a single kingdom",
+                  "year": "around 3100 BCE"
                 }
               ],
-              "explanation": "Unification (around 3100 BCE) came first; the Old Kingdom began in 2686 BCE; the Step Pyramid of Djoser (around 2670 BCE) was the first great stone pyramid; and the Great Pyramid of Khufu at Giza followed around 2560 BCE.",
+              "explanation": "Egypt’s story in this lesson runs: two separate kingdoms, then Narmer brings them together around 3100 BCE, the double crown joins north and south, and Egypt becomes a single kingdom.",
               "id": "egypt-1-1-q2",
               "kind": "ordering",
               "question": "Put these events in order, earliest first."

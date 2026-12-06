@@ -21,7 +21,7 @@
           "id": "byzantium-1-1",
           "steps": [
             {
-              "body": "In 330 CE, the Roman emperor Constantine did something bold: he built a new capital for the Roman Empire. He chose the old Greek city of Byzantium, on the narrow strait called the Bosphorus, where Europe meets Asia. The spot was perfect — easy to defend, rich from trade, and sitting on the crossroads of two continents. He renamed the city after himself: Constantinople, the city of Constantine.\n\nSixty-five years later, in 395 CE, the Roman Empire was split in two. The western half, ruled from Rome, would fall within a century. But the eastern half, ruled from Constantinople, would endure for more than a thousand years. It spoke Greek, followed Orthodox Christianity, and called itself the Roman Empire — though we now call it Byzantium. Its greatest church, the Hagia Sophia, was built by the emperor Justinian I and completed in 537 CE.",
+              "body": "In 330 CE, the Roman emperor Constantine did something bold: he built a new capital for the Roman Empire. He chose the old Greek city of Byzantium, on the narrow strait called the Bosphorus, where Europe meets Asia. The spot was perfect — easy to defend, rich from trade, and sitting on the crossroads of two continents. He renamed the city after himself: Constantinople, the city of Constantine.\n\nSixty-five years later, in 395 CE, the Roman Empire was split in two. The western half, ruled from Rome, fell in 476 CE. But the eastern half, ruled from Constantinople, would endure for more than a thousand years. It spoke Greek, followed Orthodox Christianity, and called itself the Roman Empire — though we now call it Byzantium. Its greatest church, the Hagia Sophia, was built by the emperor Justinian I and completed in 537 CE.",
               "id": "byzantium-1-1-r1",
               "kind": "reading",
               "title": "A New Rome on the Bosphorus"
@@ -79,7 +79,7 @@
               ]
             },
             {
-              "explanation": "Constantine founded the new capital; Theodosius I was the last emperor of the united empire; Justinian built the Hagia Sophia; and Greek was the empire's language.",
+              "explanation": "Constantine founded the new capital; Justinian built the Hagia Sophia; Greek was the empire’s language; and Orthodox Christianity was its faith.",
               "id": "byzantium-1-1-q5",
               "kind": "matching",
               "pairs": [
@@ -88,8 +88,8 @@
                   "right": "Founded Constantinople"
                 },
                 {
-                  "left": "Theodosius I",
-                  "right": "Last emperor of the united empire"
+                  "left": "Orthodox Christianity",
+                  "right": "The faith of the eastern empire"
                 },
                 {
                   "left": "Justinian I",

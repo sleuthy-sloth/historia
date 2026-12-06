@@ -21,7 +21,7 @@
           "id": "rome-1-1",
           "steps": [
             {
-              "body": "Long ago, so the Romans told it, twin brothers named Romulus and Remus were left to die on the banks of the River Tiber. A she-wolf found them and nursed them until a shepherd took them in. Grown up, Romulus founded a city on the Palatine Hill — and, in the darker version of the story, killed his brother for mocking its walls. The Romans dated the founding of their city to 753 BCE, and they kept count of the years from that day.\n\nThe truth behind the legend is less dramatic but just as interesting. Rome grew up where the Tiber could be crossed on foot, on hills that were easy to defend, in the middle of Italy. Its first rulers were kings — seven of them, according to tradition — and its neighbours, the Etruscans to the north, taught the young city how to build, write, and govern.",
+              "body": "Long ago, so the Romans told it, twin brothers named Romulus and Remus were left to die on the banks of the River Tiber. A she-wolf found them and nursed them until a shepherd took them in. Grown up, Romulus founded a city on the Palatine Hill — and, in the darker version of the story, killed his brother for mocking its walls. The Romans dated the founding of their city to 753 BCE, and they kept count of the years from that day.\n\nThe truth behind the legend is less dramatic but just as interesting. Rome grew up where the Tiber could be crossed on foot, on hills that were easy to defend, in the middle of Italy, in the region of Latium. Its first rulers were kings — seven of them, according to tradition — and its neighbours, the Etruscans to the north, taught the young city how to build, write, and govern.",
               "id": "rome-1-1-r1",
               "image": {
                 "caption": "The Capitoline Wolf nursing Romulus and Remus — the most famous image of Rome's founding legend.",
@@ -55,23 +55,23 @@
             {
               "events": [
                 {
-                  "label": "Rome is founded",
+                  "label": "Romulus and Remus are left on the banks of the Tiber",
+                  "year": "before 753 BCE"
+                },
+                {
+                  "label": "A she-wolf finds and nurses the twins",
+                  "year": "before 753 BCE"
+                },
+                {
+                  "label": "A shepherd takes the twins in",
+                  "year": "before 753 BCE"
+                },
+                {
+                  "label": "Romulus founds a city on the Palatine Hill",
                   "year": "753 BCE"
-                },
-                {
-                  "label": "The last king is expelled",
-                  "year": "509 BCE"
-                },
-                {
-                  "label": "The Twelve Tables are written",
-                  "year": "451 BCE"
-                },
-                {
-                  "label": "Rome controls Italy",
-                  "year": "272 BCE"
                 }
               ],
-              "explanation": "Rome's story in this era runs: founded under kings (753 BCE), the kings are thrown out (509 BCE), the laws are written down (451 BCE), and Italy is brought under Roman control (272 BCE).",
+              "explanation": "The legend runs in order: the twins are left on the Tiber, a she-wolf nurses them, a shepherd takes them in, and grown up, Romulus founds his city on the Palatine Hill in 753 BCE.",
               "id": "rome-1-1-q3",
               "kind": "ordering",
               "question": "Put these events in order, earliest first."
@@ -152,7 +152,7 @@
               "question": "What happened in Rome in 509 BCE?"
             },
             {
-              "explanation": "Two consuls led the state for a single year; the Senate advised them; and Roman society was split between the aristocratic patricians and the ordinary plebeians.",
+              "explanation": "Two consuls led the state for a single year; the Senate advised them; citizens voted in the assemblies; and Tarquin the Proud was the last king, thrown out in 509 BCE.",
               "id": "rome-1-2-q2",
               "kind": "matching",
               "pairs": [
@@ -161,16 +161,16 @@
                   "right": "Chief magistrate, serving one year"
                 },
                 {
-                  "left": "Senator",
-                  "right": "Member of the advising council"
+                  "left": "The Senate",
+                  "right": "The council that advised the consuls"
                 },
                 {
-                  "left": "Patrician",
-                  "right": "Wealthy aristocratic landowner"
+                  "left": "Citizen",
+                  "right": "Voted in the assemblies"
                 },
                 {
-                  "left": "Plebeian",
-                  "right": "Ordinary citizen"
+                  "left": "Tarquin the Proud",
+                  "right": "The last king of Rome"
                 }
               ],
               "question": "Match each Roman to their role in the early Republic."
@@ -239,19 +239,19 @@
                   "year": "494 BCE"
                 },
                 {
-                  "label": "The Twelve Tables are written",
-                  "year": "451 BCE"
+                  "label": "The plebeians win their own officials, the tribunes",
+                  "year": "after 494 BCE"
                 },
                 {
-                  "label": "Gauls sack Rome",
-                  "year": "390 BCE"
+                  "label": "The Twelve Tables are written",
+                  "year": "451 BCE"
                 },
                 {
                   "label": "Plebeians may become consul",
                   "year": "367 BCE"
                 }
               ],
-              "explanation": "The struggle ran for over a century: the plebeian walk-out (494 BCE) won them tribunes; the Twelve Tables (451 BCE) wrote the law down; even the sack of Rome by the Gauls (390 BCE) didn't stop the reform, which ended with plebeians reaching the consulship (367 BCE).",
+              "explanation": "The struggle ran for over a century: the plebeian walk-out (494 BCE) won them tribunes of the plebs; the Twelve Tables (451 BCE) wrote the law down; and the reform ended with plebeians reaching the consulship (367 BCE).",
               "id": "rome-1-3-q1",
               "kind": "ordering",
               "question": "Put these events in order, earliest first."
@@ -333,7 +333,7 @@
           "id": "rome-1-4",
           "steps": [
             {
-              "body": "Rome did not become the ruler of Italy in a single war. It took the better part of a century, and some of the fighting was desperate. The Samnites, tough mountain peoples of central Italy, fought Rome for fifty years. The Latin cities that had once been Rome's allies rebelled and were brought back under Roman rule. And in 280 BCE a Greek king named Pyrrhus landed in southern Italy with war elephants, and beat the Romans twice — at Heraclea and at Asculum. But each victory cost him so many of his best soldiers that he is said to have cried, 'One more such victory and we are lost.' His name gave us the phrase 'a Pyrrhic victory': a win so costly it is almost a defeat.\n\nBy 272 BCE, with the Greek city of Tarentum fallen, Rome was the dominant power in Italy south of the Po River. Rome's secret was not just its legions. Defeated cities were often given Roman citizenship, or made allies with a share in Rome's wars — and a network of roads and colonies tied the peninsula together. Rome did not just conquer Italy. It absorbed it.",
+              "body": "Rome did not become the ruler of Italy in a single war. It took the better part of a century, and some of the fighting was desperate. The Samnites, tough mountain peoples of central Italy, fought Rome for fifty years, starting with the Samnite Wars in 343 BCE. The Latin cities that had once been Rome's allies rebelled in the Latin War of 340 BCE and were brought back under Roman rule. And in 280 BCE a Greek king named Pyrrhus, from Epirus in north-west Greece, landed in southern Italy with war elephants, and beat the Romans twice — at Heraclea and at Asculum. But each victory cost him so many of his best soldiers that he is said to have cried, 'One more such victory and we are lost.' His name gave us the phrase 'a Pyrrhic victory': a win so costly it is almost a defeat.\n\nBy 272 BCE, with the Greek city of Tarentum fallen, Rome was the dominant power in Italy south of the Po River. Rome's secret was not just its legions. Defeated cities were often given Roman citizenship, or made allies with a share in Rome's wars — and a network of roads and colonies tied the peninsula together. Rome did not just conquer Italy. It absorbed it.",
               "id": "rome-1-4-r1",
               "kind": "reading",
               "title": "One Peninsula, One Power"
