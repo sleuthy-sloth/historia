@@ -21,10 +21,16 @@
           "id": "han-1-1",
           "steps": [
             {
-              "body": "China's first empire did not last long. The Qin dynasty had united China, but its harsh rule collapsed in 206 BCE, and the land fell into civil war. Out of that chaos rose a man nobody would have expected: Liu Bang, a commoner who had once been a village headman. He was not born to rule — but he knew how to win people over, and his armies defeated his rivals one by one.\n\nIn 202 BCE, Liu Bang took the throne and founded the Han dynasty, with his capital at Chang'an, in the Wei River valley in north-west China. The Han would rule China for more than four hundred years, and it gave China its name for its people — the Han Chinese — and its language. Under a later emperor, Emperor Wu, who reigned from 141 to 87 BCE, Confucianism became the philosophy of the state, and trade routes westward opened up that would become the Silk Road.",
-              "id": "han-1-1-r1",
               "kind": "reading",
-              "title": "From Village Headman to Emperor"
+              "id": "han-1-1-r1",
+              "title": "From Village Headman to Emperor",
+              "body": "China's first empire did not last long. The Qin dynasty had united China, but its harsh rule collapsed in 206 BCE, and the land fell into civil war. Out of that chaos rose a man nobody would have expected: Liu Bang, a commoner who had once been a village headman. He was not born to rule — but he knew how to win people over, and his armies defeated his rivals one by one."
+            },
+            {
+              "kind": "reading",
+              "id": "han-1-1-r2",
+              "title": "The Han Dynasty Begins",
+              "body": "In 202 BCE, Liu Bang took the throne and founded the Han dynasty, with his capital at Chang'an, in the Wei River valley in north-west China. The Han would rule China for more than four hundred years, and it gave China its name for its people — the Han Chinese — and its language."
             },
             {
               "conceptId": "han-liu-bang-202",
@@ -39,6 +45,50 @@
                 "Confucius"
               ],
               "question": "Who founded the Han dynasty?"
+            },
+            {
+              "correctRegion": "In the Wei River valley in north-west China",
+              "explanation": "Chang'an, the Han capital, stood in the Wei River valley in north-west China — close to the old Qin heartland.",
+              "id": "han-1-1-q3",
+              "kind": "map",
+              "mapHint": "It was in the Wei River valley, in the north-west of China.",
+              "question": "Where was the Han capital of Chang'an?",
+              "regions": [
+                "In the Wei River valley in north-west China",
+                "On the Yangtze delta",
+                "In the deserts of Mongolia",
+                "On the coast of Korea"
+              ]
+            },
+            {
+              "answer": "202",
+              "conceptId": "han-liu-bang-202",
+              "explanation": "202 BCE — the year Liu Bang took the throne and the Han dynasty began.",
+              "id": "han-1-1-q5",
+              "kind": "fill-blank",
+              "question": "Liu Bang founded the Han dynasty in ___ BCE."
+            },
+            {
+              "correctIndex": 0,
+              "explanation": "Han — the dynasty founded by Liu Bang in 202 BCE, which gave its name to the Han Chinese people.",
+              "id": "han-1-1-q6",
+              "kind": "listen",
+              "lang": "zh-CN",
+              "options": [
+                "Han",
+                "Qin",
+                "Tang",
+                "Ming"
+              ],
+              "pronunciation": "HAHN",
+              "question": "Listen to the word, then pick the word you heard.",
+              "word": "Han"
+            },
+            {
+              "kind": "reading",
+              "id": "han-1-1-r3",
+              "title": "Emperor Wu and the Silk Road",
+              "body": "Under a later emperor, Emperor Wu, who reigned from 141 to 87 BCE, Confucianism became the philosophy of the state, and trade routes westward opened up that would become the Silk Road."
             },
             {
               "events": [
@@ -65,49 +115,11 @@
               "question": "Put these events in order, earliest first."
             },
             {
-              "correctRegion": "In the Wei River valley in north-west China",
-              "explanation": "Chang'an, the Han capital, stood in the Wei River valley in north-west China — close to the old Qin heartland.",
-              "id": "han-1-1-q3",
-              "kind": "map",
-              "mapHint": "It was in the Wei River valley, in the north-west of China.",
-              "question": "Where was the Han capital of Chang'an?",
-              "regions": [
-                "In the Wei River valley in north-west China",
-                "On the Yangtze delta",
-                "In the deserts of Mongolia",
-                "On the coast of Korea"
-              ]
-            },
-            {
               "answer": true,
               "explanation": "True. Emperor Wu (reigned 141–87 BCE) made Confucianism the state philosophy, shaping Chinese government for the next two thousand years.",
               "id": "han-1-1-q4",
               "kind": "true-false",
               "statement": "Confucianism became the state philosophy of China under Emperor Wu."
-            },
-            {
-              "answer": "202",
-              "conceptId": "han-liu-bang-202",
-              "explanation": "202 BCE — the year Liu Bang took the throne and the Han dynasty began.",
-              "id": "han-1-1-q5",
-              "kind": "fill-blank",
-              "question": "Liu Bang founded the Han dynasty in ___ BCE."
-            },
-            {
-              "correctIndex": 0,
-              "explanation": "Han — the dynasty founded by Liu Bang in 202 BCE, which gave its name to the Han Chinese people.",
-              "id": "han-1-1-q6",
-              "kind": "listen",
-              "lang": "zh-CN",
-              "options": [
-                "Han",
-                "Qin",
-                "Tang",
-                "Ming"
-              ],
-              "pronunciation": "HAHN",
-              "question": "Listen to the word, then pick the word you heard.",
-              "word": "Han"
             }
           ],
           "summary": "After the Qin collapse, a commoner named Liu Bang founds the dynasty that gives China its name.",

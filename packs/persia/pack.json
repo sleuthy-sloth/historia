@@ -21,10 +21,10 @@
           "id": "persia-1-1",
           "steps": [
             {
-              "body": "In 550 BCE, a young king named Cyrus did something no one thought possible. His people, the Persians, were subjects of the powerful Medes — but Cyrus overthrew the Median king and took his throne. It was the first step in the greatest conquest the ancient world had yet seen. Within twenty years, Cyrus had taken the wealthy kingdom of Lydia and, in 539 BCE, the great city of Babylon, the richest city on earth.\n\nCyrus ruled his vast empire differently from the conquerors before him. The Cyrus Cylinder, a clay record of his conquest of Babylon, is often described as an early statement of tolerance: peoples he conquered were allowed to keep their customs and their gods. His successor Darius I built the Royal Road, a highway that let messengers cross the empire in days, and raised the ceremonial capital of Persepolis, in the highlands of Persis in south-west Iran. The Persians followed Zoroastrianism, one of the world's oldest religions, and their empire stretched from the Aegean Sea to India — until Alexander the Great conquered it in 330 BCE.",
-              "id": "persia-1-1-r1",
               "kind": "reading",
-              "title": "Cyrus the Great and the First Great Empire"
+              "id": "persia-1-1-r1",
+              "title": "Cyrus the Great and the First Great Empire",
+              "body": "In 550 BCE, a young king named Cyrus did something no one thought possible. His people, the Persians, were subjects of the powerful Medes — but Cyrus overthrew the Median king and took his throne. It was the first step in the greatest conquest the ancient world had yet seen. Within twenty years, Cyrus had taken the wealthy kingdom of Lydia and, in 539 BCE, the great city of Babylon, the richest city on earth."
             },
             {
               "conceptId": "persia-cyrus-550",
@@ -39,6 +39,36 @@
                 "224 CE"
               ],
               "question": "In what year did Cyrus the Great found the Achaemenid Empire?"
+            },
+            {
+              "answer": "Babylon",
+              "conceptId": "persia-babylon-539",
+              "explanation": "Babylon — the richest city on earth, conquered by Cyrus in 539 BCE.",
+              "id": "persia-1-1-q6",
+              "kind": "fill-blank",
+              "question": "Cyrus conquered the great city of ___ in 539 BCE."
+            },
+            {
+              "correctIndex": 0,
+              "explanation": "Cyrus — the founder of the Achaemenid Empire in 550 BCE.",
+              "id": "persia-1-1-q7",
+              "kind": "listen",
+              "lang": "en-US",
+              "options": [
+                "Cyrus",
+                "Darius",
+                "Xerxes",
+                "Cambyses"
+              ],
+              "pronunciation": "SY-rus",
+              "question": "Listen to the name, then pick the word you heard.",
+              "word": "Cyrus"
+            },
+            {
+              "kind": "reading",
+              "id": "persia-1-1-r2",
+              "title": "Ruling a Vast Empire",
+              "body": "Cyrus ruled his vast empire differently from the conquerors before him. The Cyrus Cylinder, a clay record of his conquest of Babylon, is often described as an early statement of tolerance: peoples he conquered were allowed to keep their customs and their gods. His successor Darius I built the Royal Road, a highway that let messengers cross the empire in days, and raised the ceremonial capital of Persepolis, in the highlands of Persis in south-west Iran. The Persians followed Zoroastrianism, one of the world's oldest religions, and their empire stretched from the Aegean Sea to India — until Alexander the Great conquered it in 330 BCE."
             },
             {
               "events": [
@@ -101,30 +131,6 @@
                 }
               ],
               "question": "Match each name to its place in the story of Persia."
-            },
-            {
-              "answer": "Babylon",
-              "conceptId": "persia-babylon-539",
-              "explanation": "Babylon — the richest city on earth, conquered by Cyrus in 539 BCE.",
-              "id": "persia-1-1-q6",
-              "kind": "fill-blank",
-              "question": "Cyrus conquered the great city of ___ in 539 BCE."
-            },
-            {
-              "correctIndex": 0,
-              "explanation": "Cyrus — the founder of the Achaemenid Empire in 550 BCE.",
-              "id": "persia-1-1-q7",
-              "kind": "listen",
-              "lang": "en-US",
-              "options": [
-                "Cyrus",
-                "Darius",
-                "Xerxes",
-                "Cambyses"
-              ],
-              "pronunciation": "SY-rus",
-              "question": "Listen to the name, then pick the word you heard.",
-              "word": "Cyrus"
             }
           ],
           "summary": "Cyrus the Great builds the largest empire the ancient world had yet seen — and rules it with tolerance.",

@@ -43,6 +43,15 @@ body {
   @apply border-rust bg-red-100;
 }
 
+/* Hide the scrollbar on horizontal scroll rows (the civilization switcher)
+   — the row still scrolls; it just doesn't show a grey bar. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* ------------------------------------------------------------------ */
 /* Settings (v4) — applied to the document root by src/lib/settings.  */
 /* ------------------------------------------------------------------ */

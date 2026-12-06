@@ -21,10 +21,10 @@
           "id": "egypt-1-1",
           "steps": [
             {
-              "body": "Long before Egypt was one country, it was two. Upper Egypt lay to the south, along the narrow valley of the Nile, and Lower Egypt lay to the north, where the river fans out into the wide delta. Each had its own king, its own crown, and its own god. Then, around 3100 BCE, a king named Narmer — also remembered as Menes — brought the two lands together under a single crown. He wore the white crown of the south and the red crown of the north, joined into one double crown, and from that day Egypt was a single kingdom.\n\nWhat made it all possible was the river. Every summer the Nile rose and flooded its banks, leaving behind a layer of rich, dark soil. Farmers planted in that soil, and the harvests were so reliable that Egypt could feed cities, armies, and builders. The pharaohs — the kings of Egypt — ruled as the link between the gods and the people, and their power rested on the river that never failed them.",
-              "id": "egypt-1-1-r1",
               "kind": "reading",
-              "title": "Two Kingdoms, One Crown"
+              "id": "egypt-1-1-r1",
+              "title": "Two Kingdoms, One Crown",
+              "body": "Long before Egypt was one country, it was two. Upper Egypt lay to the south, along the narrow valley of the Nile, and Lower Egypt lay to the north, where the river fans out into the wide delta. Each had its own king, its own crown, and its own god. Then, around 3100 BCE, a king named Narmer — also remembered as Menes — brought the two lands together under a single crown. He wore the white crown of the south and the red crown of the north, joined into one double crown, and from that day Egypt was a single kingdom."
             },
             {
               "conceptId": "egypt-unification-3100",
@@ -79,13 +79,6 @@
               ]
             },
             {
-              "answer": true,
-              "explanation": "True. Each summer the Nile flooded its banks and left rich soil behind, so farmers could grow reliable harvests in the desert.",
-              "id": "egypt-1-1-q4",
-              "kind": "true-false",
-              "statement": "The Nile's annual flood made farming possible in Egypt."
-            },
-            {
               "alternatives": [
                 "Menes"
               ],
@@ -95,6 +88,19 @@
               "id": "egypt-1-1-q5",
               "kind": "fill-blank",
               "question": "The first king to unite Upper and Lower Egypt was ___."
+            },
+            {
+              "kind": "reading",
+              "id": "egypt-1-1-r2",
+              "title": "The River That Made It Possible",
+              "body": "What made it all possible was the river. Every summer the Nile rose and flooded its banks, leaving behind a layer of rich, dark soil. Farmers planted in that soil, and the harvests were so reliable that Egypt could feed cities, armies, and builders. The pharaohs — the kings of Egypt — ruled as the link between the gods and the people, and their power rested on the river that never failed them."
+            },
+            {
+              "answer": true,
+              "explanation": "True. Each summer the Nile flooded its banks and left rich soil behind, so farmers could grow reliable harvests in the desert.",
+              "id": "egypt-1-1-q4",
+              "kind": "true-false",
+              "statement": "The Nile's annual flood made farming possible in Egypt."
             },
             {
               "correctIndex": 0,

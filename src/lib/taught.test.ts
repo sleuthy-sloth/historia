@@ -1,8 +1,11 @@
 // @vitest-environment node
 /**
- * Taught-before-tested: every question must only test what the lesson — or an
- * earlier lesson on the same path — has already taught. A learner should never
- * be quizzed on a fact, name, place, or year they have not read yet.
+ * Taught-before-tested: every question must only test what the learner has
+ * already read — the reading chunks that come before it in its own lesson,
+ * or an earlier lesson on the same path. A learner should never be quizzed
+ * on a fact, name, place, or year they have not read yet. "Taught" is
+ * accumulated in step order, so an interleaved question is checked against
+ * just its preceding chunks, not the whole lesson.
  *
  * The rule is checked against both the bundled packs (src/data) and the
  * self-hosted packs (packs/<id>/pack.json), since the two copies must agree.
@@ -12,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CIVILIZATIONS } from './content'
-import { civilizationSchema, type Civilization, type Lesson } from './types'
+import { civilizationSchema, type Civilization, type ReadingStep, type Step } from './types'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -54,77 +57,79 @@ function exactYear(year: string): number | null {
   return m ? Number(m[1]) : null
 }
 
-function checkLesson(lesson: Lesson, taught: string, where: string) {
+function checkQuestionStep(step: Exclude<Step, ReadingStep>, taught: string, at: string) {
   const t = norm(taught)
-  const at = `${where}/${lesson.id}`
-  for (const step of lesson.steps) {
-    if (step.kind === 'reading') continue
-    if (step.kind === 'ordering') {
-      for (const event of step.events) {
-        const words = contentWords(event.label)
-        expect(
-          words.some((w) => t.includes(w)),
-          `${at} ordering event "${event.label}" is not taught in the reading`,
-        ).toBe(true)
-        const year = exactYear(event.year)
-        if (year !== null) {
-          expect(
-            t.includes(String(year)),
-            `${at} ordering event "${event.label}" uses the year ${year}, which the reading never states`,
-          ).toBe(true)
-        }
-      }
-    } else if (step.kind === 'matching') {
-      for (const pair of step.pairs) {
-        expect(
-          t.includes(norm(pair.left)),
-          `${at} matching asks about "${pair.left}", which the reading never names`,
-        ).toBe(true)
-      }
-    } else if (step.kind === 'map') {
-      for (const noun of regionProperNouns(step.correctRegion)) {
-        expect(
-          t.includes(norm(noun)),
-          `${at} map answer "${step.correctRegion}" names "${noun}", which the reading never states`,
-        ).toBe(true)
-      }
-    } else if (step.kind === 'fill-blank') {
-      expect(
-        t.includes(norm(step.answer)),
-        `${at} fill-in-the-blank answer "${step.answer}" is not in the reading`,
-      ).toBe(true)
-    } else if (step.kind === 'multiple-choice') {
-      const correct = step.options[step.correctIndex]
-      const words = contentWords(correct)
+  if (step.kind === 'ordering') {
+    for (const event of step.events) {
+      const words = contentWords(event.label)
       expect(
         words.some((w) => t.includes(w)),
-        `${at} multiple-choice answer "${correct}" is not taught in the reading`,
+        `${at} ordering event "${event.label}" is not taught in the reading`,
       ).toBe(true)
-    } else if (step.kind === 'true-false') {
-      const words = contentWords(step.statement)
+      const year = exactYear(event.year)
+      if (year !== null) {
+        expect(
+          t.includes(String(year)),
+          `${at} ordering event "${event.label}" uses the year ${year}, which the reading never states`,
+        ).toBe(true)
+      }
+    }
+  } else if (step.kind === 'matching') {
+    for (const pair of step.pairs) {
       expect(
-        words.some((w) => t.includes(w)),
-        `${at} true/false statement is not grounded in the reading`,
-      ).toBe(true)
-    } else if (step.kind === 'listen') {
-      expect(
-        t.includes(norm(step.word)),
-        `${at} listen word "${step.word}" is not in the reading`,
+        t.includes(norm(pair.left)),
+        `${at} matching asks about "${pair.left}", which the reading never names`,
       ).toBe(true)
     }
+  } else if (step.kind === 'map') {
+    for (const noun of regionProperNouns(step.correctRegion)) {
+      expect(
+        t.includes(norm(noun)),
+        `${at} map answer "${step.correctRegion}" names "${noun}", which the reading never states`,
+      ).toBe(true)
+    }
+  } else if (step.kind === 'fill-blank') {
+    expect(
+      t.includes(norm(step.answer)),
+      `${at} fill-in-the-blank answer "${step.answer}" is not in the reading`,
+    ).toBe(true)
+  } else if (step.kind === 'multiple-choice') {
+    const correct = step.options[step.correctIndex]
+    const words = contentWords(correct)
+    expect(
+      words.some((w) => t.includes(w)),
+      `${at} multiple-choice answer "${correct}" is not taught in the reading`,
+    ).toBe(true)
+  } else if (step.kind === 'true-false') {
+    const words = contentWords(step.statement)
+    expect(
+      words.some((w) => t.includes(w)),
+      `${at} true/false statement is not grounded in the reading`,
+    ).toBe(true)
+  } else if (step.kind === 'listen') {
+    expect(
+      t.includes(norm(step.word)),
+      `${at} listen word "${step.word}" is not in the reading`,
+    ).toBe(true)
   }
 }
 
 function checkCivilization(civ: Civilization, where: string) {
+  // "Taught" accumulates in STEP ORDER: a question is checked only against
+  // the reading chunks that come before it in its own lesson, plus the
+  // readings of earlier lessons on the same path. With interleaved lessons,
+  // the whole lesson's reading no longer counts — only what the learner has
+  // actually read by the time the question appears.
   let taught = ''
   for (const era of civ.eras) {
     for (const lesson of era.lessons) {
-      const reading = lesson.steps
-        .filter((s) => s.kind === 'reading')
-        .map((s) => (s as { body: string }).body)
-        .join('\n')
-      taught += `\n${reading}`
-      checkLesson(lesson, taught, where)
+      for (const step of lesson.steps) {
+        if (step.kind === 'reading') {
+          taught += `\n${step.body}`
+        } else {
+          checkQuestionStep(step, taught, `${where}/${lesson.id}`)
+        }
+      }
     }
   }
 }

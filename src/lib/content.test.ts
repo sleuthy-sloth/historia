@@ -48,7 +48,10 @@ describe('civilization packs', () => {
       const questionKinds = [...kinds].filter((k) => (QUESTION_KINDS as readonly string[]).includes(k))
       expect(questionKinds.length).toBeGreaterThanOrEqual(3)
       expect(lesson.steps.length).toBeGreaterThanOrEqual(5)
-      expect(lesson.steps.length).toBeLessThanOrEqual(7)
+      // Interleaved lessons split the reading into 2–3 chunks, so a lesson
+      // can reach 9 steps (3 reading chunks + 6 questions). The cap keeps
+      // lessons from growing unbounded.
+      expect(lesson.steps.length).toBeLessThanOrEqual(9)
     }
   })
 

@@ -21,10 +21,10 @@
           "id": "greece-1-1",
           "steps": [
             {
-              "body": "Three thousand years before the famous Greeks of Athens and Sparta, a different Greek world was already shining. On the island of Crete, the Minoans built great palaces — the largest at Knossos, with hundreds of rooms, bright painted walls, and storerooms full of olive oil and wine. They were sailors and traders, and their ships carried goods all around the Aegean Sea.\n\nAcross the water on the mainland, the Mycenaeans built their own palaces behind thick stone walls, at places like Mycenae and Tiryns. They were warriors as well as traders, and their bards sang of heroes and sieges — stories that would later grow into the epics of the Trojan War. Then, around 1200 BCE, the palaces began to fall, and the bright Bronze Age world faded into a darker age. But the stories survived, and the Greeks who came later never forgot them.",
-              "id": "greece-1-1-r1",
               "kind": "reading",
-              "title": "Palaces of Bronze"
+              "id": "greece-1-1-r1",
+              "title": "Palaces of Bronze",
+              "body": "Three thousand years before the famous Greeks of Athens and Sparta, a different Greek world was already shining. On the island of Crete, the Minoans built great palaces — the largest at Knossos, with hundreds of rooms, bright painted walls, and storerooms full of olive oil and wine. They were sailors and traders, and their ships carried goods all around the Aegean Sea."
             },
             {
               "conceptId": "greece-knossos-crete",
@@ -39,30 +39,6 @@
                 "Egypt"
               ],
               "question": "On which island was the great Minoan palace of Knossos?"
-            },
-            {
-              "events": [
-                {
-                  "label": "Minoan palaces are built on Crete",
-                  "year": "around 2000 BCE"
-                },
-                {
-                  "label": "Mycenaean palaces rise on the mainland",
-                  "year": "around 1600 BCE"
-                },
-                {
-                  "label": "The great palaces fall",
-                  "year": "around 1200 BCE"
-                },
-                {
-                  "label": "The Dark Age begins",
-                  "year": "around 1100 BCE"
-                }
-              ],
-              "explanation": "The Minoan palaces (around 2000 BCE) came first, then the Mycenaean palaces (around 1600 BCE); the palaces fell around 1200 BCE, and the Dark Age followed around 1100 BCE.",
-              "id": "greece-1-1-q2",
-              "kind": "ordering",
-              "question": "Put these events in order, earliest first."
             },
             {
               "correctRegion": "On Crete",
@@ -108,6 +84,36 @@
               "pronunciation": "NOSS-oss",
               "question": "Listen to the word, then pick the word you heard.",
               "word": "Knossos"
+            },
+            {
+              "kind": "reading",
+              "id": "greece-1-1-r2",
+              "title": "The Mycenaeans and the Fall",
+              "body": "Across the water on the mainland, the Mycenaeans built their own palaces behind thick stone walls, at places like Mycenae and Tiryns. They were warriors as well as traders, and their bards sang of heroes and sieges — stories that would later grow into the epics of the Trojan War. Then, around 1200 BCE, the palaces began to fall, and the bright Bronze Age world faded into a darker age. But the stories survived, and the Greeks who came later never forgot them."
+            },
+            {
+              "events": [
+                {
+                  "label": "Minoan palaces are built on Crete",
+                  "year": "around 2000 BCE"
+                },
+                {
+                  "label": "Mycenaean palaces rise on the mainland",
+                  "year": "around 1600 BCE"
+                },
+                {
+                  "label": "The great palaces fall",
+                  "year": "around 1200 BCE"
+                },
+                {
+                  "label": "The Dark Age begins",
+                  "year": "around 1100 BCE"
+                }
+              ],
+              "explanation": "The Minoan palaces (around 2000 BCE) came first, then the Mycenaean palaces (around 1600 BCE); the palaces fell around 1200 BCE, and the Dark Age followed around 1100 BCE.",
+              "id": "greece-1-1-q2",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
             }
           ],
           "summary": "Sailors on Crete and warriors on the mainland build the first great Greek world.",
