@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { HomeIcon, InfoIcon, ReviewIcon, SettingsIcon } from './icons'
+import UpdateBanner from './UpdateBanner'
 import { getDueConcepts } from '../lib/db'
 
 const NAV = [
@@ -80,6 +81,10 @@ export default function Layout() {
 
       {/* Content — keyed by path so each route fades + slides in. */}
       <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-6 lg:ml-64 lg:max-w-3xl lg:px-10 lg:pb-12 lg:pt-10 xl:ml-64 xl:max-w-4xl">
+        {/* In-flow, above the page content: it pushes content down instead
+            of overlaying anything, so it can never cover the pill nav or
+            the lesson controls. */}
+        <UpdateBanner />
         <div key={location.pathname} className="page-enter">
           <Outlet />
         </div>

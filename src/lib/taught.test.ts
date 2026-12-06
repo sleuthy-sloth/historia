@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CIVILIZATIONS } from './content'
-import { civilizationSchema, type Civilization, type ReadingStep, type Step } from './types'
+import { civilizationSchema, type Civilization, type QuestionStep } from './types'
+import { DIAGRAM_NODES } from '../components/Diagram'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -57,7 +58,7 @@ function exactYear(year: string): number | null {
   return m ? Number(m[1]) : null
 }
 
-function checkQuestionStep(step: Exclude<Step, ReadingStep>, taught: string, at: string) {
+function checkQuestionStep(step: QuestionStep, taught: string, at: string) {
   const t = norm(taught)
   if (step.kind === 'ordering') {
     for (const event of step.events) {
@@ -126,6 +127,14 @@ function checkCivilization(civ: Civilization, where: string) {
       for (const step of lesson.steps) {
         if (step.kind === 'reading') {
           taught += `\n${step.body}`
+        } else if (step.kind === 'diagram') {
+          // A diagram teaches too: its title, caption, and labels join
+          // the taught text, so later questions may build on what it
+          // showed — and never the other way round.
+          const labels = DIAGRAM_NODES[step.diagramId]
+            .flatMap((n) => [n.label, n.sub ?? '', n.sub2 ?? ''])
+            .join('\n')
+          taught += `\n${step.title}\n${step.caption}\n${labels}`
         } else {
           checkQuestionStep(step, taught, `${where}/${lesson.id}`)
         }

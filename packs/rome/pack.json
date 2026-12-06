@@ -164,6 +164,14 @@
               "body": "At the top of the Republic stood two consuls, elected together and serving for just one year. Each could veto the other, so neither could become a king in all but name. Beneath them sat the Senate, a council of Rome's leading men, which advised, debated, and guided policy. And beneath the Senate were the citizens themselves, who voted in assemblies. It was not a democracy like Athens — the rich had far more power than the poor — but it was a real experiment in shared rule, and it lasted for nearly five hundred years."
             },
             {
+              "kind": "diagram",
+              "id": "rome-1-2-d1",
+              "title": "How the Republic Was Organised",
+              "diagramId": "republic-structure",
+              "caption": "Two consuls at the top, the Senate beneath them, and the citizens voting in assemblies — power shared, so no one man could become king.",
+              "conceptId": "rome-consuls"
+            },
+            {
               "explanation": "Two consuls led the state for a single year; the Senate advised them; citizens voted in the assemblies; and Tarquin the Proud was the last king, thrown out in 509 BCE.",
               "id": "rome-1-2-q2",
               "kind": "matching",

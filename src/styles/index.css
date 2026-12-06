@@ -61,6 +61,33 @@ body {
   font-size: 112.5%;
 }
 
+/* Cinematic lesson intro: the gradient that lets the title sit on the hero art. */
+.hero-shade {
+  background: linear-gradient(to bottom, rgba(20, 14, 8, 0) 40%, rgba(20, 14, 8, 0.82) 88%);
+}
+
+/* The gold eyebrow over the hero art sits where the shade is still thin
+   (bright sky), so it carries its own dark shadow to stay readable. */
+.hero-eyebrow {
+  text-shadow:
+    0 1px 3px rgba(20, 14, 8, 0.9),
+    0 0 10px rgba(20, 14, 8, 0.7);
+}
+
+/* Beat display type: a key date or term set huge, mockup style. */
+.display-date {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 600;
+  color: #a44a24;
+}
+
+/* The current step's dot: rust with a pale gold halo, mockup style. */
+.step-dot-now {
+  box-shadow: 0 0 0 2px #f0e2b8;
+}
+
 /* Reading beats: a drop cap on the first beat of a step. */
 .drop-cap::first-letter {
   float: left;

@@ -49,9 +49,10 @@ describe('civilization packs', () => {
       expect(questionKinds.length).toBeGreaterThanOrEqual(3)
       expect(lesson.steps.length).toBeGreaterThanOrEqual(5)
       // Interleaved lessons split the reading into 2–3 chunks, so a lesson
-      // can reach 9 steps (3 reading chunks + 6 questions). The cap keeps
-      // lessons from growing unbounded.
-      expect(lesson.steps.length).toBeLessThanOrEqual(9)
+      // can reach 9 steps (3 reading chunks + 6 questions), and diagram
+      // steps add teaching steps on top — Egypt 1-1 reaches 10 with two
+      // diagrams. The cap keeps lessons from growing unbounded.
+      expect(lesson.steps.length).toBeLessThanOrEqual(10)
     }
   })
 
@@ -79,7 +80,9 @@ describe('civilization packs', () => {
           expect(step.question).toContain('___')
           expect(step.answer.trim().length).toBeGreaterThan(0)
         }
-        if (step.kind !== 'reading') {
+        if (step.kind !== 'reading' && step.kind !== 'diagram') {
+          // Diagram steps teach like reading steps: they carry no
+          // explanation, so only question kinds are checked here.
           expect(step.explanation.trim().length).toBeGreaterThan(0)
         }
       }

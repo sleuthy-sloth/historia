@@ -131,6 +131,11 @@ export default function GrowingPath({
           {done} of {total} {total === 1 ? 'lesson' : 'lessons'} complete
         </p>
       )}
+      <p className="mt-2">
+        <Link to={`/civ/${civ.id}/timeline`} className="text-sm font-medium text-rust hover:text-rust-dark">
+          View the full timeline →
+        </Link>
+      </p>
 
       <div className="mt-8">
         {completed.map((era) => (

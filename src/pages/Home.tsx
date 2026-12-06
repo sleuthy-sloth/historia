@@ -6,6 +6,26 @@ import { setActiveCiv, useActiveCiv } from '../lib/activeCiv'
 import { getCivilization, heroImageUrl, lessonCount, mascotImageUrl, usePacks } from '../lib/content'
 import { getDueConcepts } from '../lib/db'
 import { useCompletions } from '../lib/useProgress'
+import { countKeyIdeas } from './KeyIdeas'
+
+/** Quiet invitation to the key-ideas collection, shown on both Home views. */
+function KeyIdeasCard({ ideaCount }: { ideaCount: number }) {
+  return (
+    <Link to="/ideas" className="card mb-6 flex items-center justify-between px-5 py-4">
+      <span>
+        <span className="block font-serif text-lg font-bold text-ink">Key ideas</span>
+        <span className="text-sm text-ink-soft">
+          {ideaCount > 0
+            ? `${ideaCount} ${ideaCount === 1 ? 'idea' : 'ideas'} from finished lessons, collected in one place to flip back through.`
+            : 'Ideas from finished lessons will collect here, ready to flip back through.'}
+        </span>
+      </span>
+      <span className="shrink-0 rounded-full bg-parchment-deep px-3 py-1 text-sm font-bold text-ink-soft">
+        Browse →
+      </span>
+    </Link>
+  )
+}
 
 export default function Home() {
   const { completions } = useCompletions()
@@ -109,6 +129,9 @@ export default function Home() {
         )}
 
         <p className="mt-4 text-center text-sm text-ink-soft">You can switch civilizations anytime from Home.</p>
+        <div className="mt-6">
+          <KeyIdeasCard ideaCount={countKeyIdeas(completions.keys())} />
+        </div>
         <p className="mt-8 text-center text-sm text-ink-faint">
           More civilizations are added as content packs — Rome, Egypt, Byzantium, Han China, Persia,
           and Greece are just the beginning.
@@ -193,6 +216,8 @@ export default function Home() {
       )}
 
       <GrowingPath civ={activeCiv} completions={completions} />
+
+      <KeyIdeasCard ideaCount={countKeyIdeas(completions.keys())} />
     </div>
   )
 }

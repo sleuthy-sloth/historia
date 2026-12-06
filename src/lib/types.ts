@@ -164,8 +164,28 @@ export const listenStepSchema = z
     message: 'the correct option must be the word itself',
   })
 
+export const diagramIdSchema = z.enum(['republic-structure', 'double-crown', 'nile-flood-cycle'])
+export type DiagramId = z.infer<typeof diagramIdSchema>
+
+/**
+ * A diagram step: a hand-built SVG picture of how something worked —
+ * the shape of the Republic, the two crowns joined into one, the Nile's
+ * yearly flood cycle. A teaching step, not a question: it has no answer
+ * state and never reaches grading. Its labels only reuse words the
+ * preceding reading already taught (see taught.test.ts).
+ */
+export const diagramStepSchema = z.object({
+  ...baseStep,
+  kind: z.literal('diagram'),
+  title: z.string().min(1),
+  diagramId: diagramIdSchema,
+  /** One or two sentences saying what the picture shows. */
+  caption: z.string().min(1),
+})
+
 export const stepSchema = z.union([
   readingStepSchema,
+  diagramStepSchema,
   multipleChoiceStepSchema,
   orderingStepSchema,
   mapStepSchema,
@@ -176,6 +196,7 @@ export const stepSchema = z.union([
 ])
 export type Step = z.infer<typeof stepSchema>
 export type ReadingStep = z.infer<typeof readingStepSchema>
+export type DiagramStep = z.infer<typeof diagramStepSchema>
 export type MultipleChoiceStep = z.infer<typeof multipleChoiceStepSchema>
 export type OrderingStep = z.infer<typeof orderingStepSchema>
 export type MapStep = z.infer<typeof mapStepSchema>
@@ -184,8 +205,8 @@ export type MatchingStep = z.infer<typeof matchingStepSchema>
 export type FillBlankStep = z.infer<typeof fillBlankStepSchema>
 export type ListenStep = z.infer<typeof listenStepSchema>
 
-/** A step that asks the learner something (everything except reading). */
-export type QuestionStep = Exclude<Step, ReadingStep>
+/** A step that asks the learner something (everything except reading and diagram). */
+export type QuestionStep = Exclude<Step, ReadingStep | DiagramStep>
 export const QUESTION_KINDS = [
   'multiple-choice',
   'ordering',

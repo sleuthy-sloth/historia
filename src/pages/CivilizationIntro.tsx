@@ -85,6 +85,14 @@ export default function CivilizationIntro() {
             ))}
           </ol>
         </div>
+        <div className="mt-4">
+          <Link
+            to={`/civ/${civ.id}/timeline`}
+            className="text-sm font-medium text-rust hover:text-rust-dark"
+          >
+            View the full timeline →
+          </Link>
+        </div>
       </section>
 
       <div className="mt-6">

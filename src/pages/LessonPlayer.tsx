@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import Diagram from '../components/Diagram'
 import Mascot from '../components/Mascot'
 import QuestionStepView from '../components/Questions'
 import ReadingStep from '../components/ReadingStep'
 import { getLesson, heroImageUrl, nextLessonOnPath, pickLine, seedFromString, usePacks } from '../lib/content'
 import { recordLessonCompletion, seedConceptsForLesson } from '../lib/db'
 import { checkAnswer, gradeLesson, scorePercent, type Answer } from '../lib/engine'
-import { formatSpan, type QuestionStep, type Step } from '../lib/types'
+import { type QuestionStep, type Step } from '../lib/types'
 
 function isQuestion(step: Step): step is QuestionStep {
-  return step.kind !== 'reading'
+  // Diagram steps teach like reading steps — they are not questions.
+  return step.kind !== 'reading' && step.kind !== 'diagram'
 }
 
 export default function LessonPlayer() {
@@ -87,8 +89,9 @@ export default function LessonPlayer() {
     else setFinished(true)
   }
 
-  const answeredCount = steps.slice(0, stepIndex).length + (submitted ? 1 : 0)
-  const progressPct = steps.length === 0 ? 0 : Math.round((answeredCount / steps.length) * 100)
+  // The bar tracks where you are in the lesson (Step X of N), matching the
+  // step dots below it — the mockups show 1/7 as 14%, 2/7 as 28%, 4/7 as 57%.
+  const progressPct = steps.length === 0 ? 0 : Math.round(((stepIndex + 1) / steps.length) * 100)
 
   // -- Lesson complete: a proper celebration, not a score screen. ----------
   if (finished) {
@@ -157,35 +160,41 @@ export default function LessonPlayer() {
     )
   }
 
-  // -- Setting the scene: the lesson's own arrival screen. ----------------
+  // -- Setting the scene: a cinematic arrival screen. The hero art runs
+  // full-bleed with the lesson title overlaid on it, and the mascot
+  // greets the learner below before the lesson starts.
   if (!started) {
     return (
       <div>
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => navigate(`/civ/${civId}/path`)}
-            className="text-sm font-medium text-ink-soft hover:text-rust"
-          >
-            ✕ Exit
-          </button>
-          <span className="text-sm font-medium text-ink-faint">
-            {found.era.title} · {formatSpan(found.era.startYear, found.era.endYear)}
-          </span>
-        </div>
-        <div className="overflow-hidden rounded-2xl shadow-card">
+        <div className="relative overflow-hidden rounded-2xl shadow-card">
           <img
             src={heroImageUrl(found.civ)}
             alt={`${found.civ.name} — ${found.civ.tagline}`}
-            className="hero-img aspect-[16/9] w-full object-cover"
+            className="hero-img aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
           />
+          <div className="hero-shade absolute inset-0" aria-hidden="true" />
+          <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-3">
+            <button
+              type="button"
+              onClick={() => navigate(`/civ/${civId}/path`)}
+              className="shrink-0 whitespace-nowrap rounded-full bg-parchment-card/85 px-3 py-1 text-sm font-medium text-ink-soft hover:text-rust"
+            >
+              ✕ Exit
+            </button>
+            <span className="max-w-[62%] truncate whitespace-nowrap rounded-full bg-black/30 px-3 py-1 text-xs font-medium text-white">
+              {found.era.title}
+            </span>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 px-5 pb-5">
+            <p className="hero-eyebrow text-[11px] font-bold uppercase tracking-[0.22em] text-gold-light">
+              {found.civ.name} · {found.era.title}
+            </p>
+            <h1 className="mt-1 font-serif text-4xl font-semibold leading-tight text-white">{lesson.title}</h1>
+            <p className="mt-1 text-sm leading-snug text-gold-pale">{lesson.summary}</p>
+          </div>
         </div>
         <div className="card mt-4 px-5 py-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
-            {found.era.title} · {formatSpan(found.era.startYear, found.era.endYear)}
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-ink">{lesson.title}</h1>
-          <Mascot civ={found.civ} size="small" speech={lesson.summary} className="mt-4 text-left" />
+          <Mascot civ={found.civ} size="small" speech={found.civ.mascot.greeting} className="text-left" />
           <p className="mt-4 text-sm text-ink-faint">
             {steps.length} steps · {questions.length} questions · {lesson.concepts.length} ideas to remember
           </p>
@@ -202,23 +211,34 @@ export default function LessonPlayer() {
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-2 flex items-center gap-2">
+        <Mascot civ={found.civ} size="tiny" />
+        <h1 className="min-w-0 flex-1 truncate font-serif text-lg font-semibold text-ink">{lesson.title}</h1>
         <button
           type="button"
           onClick={() => navigate(`/civ/${civId}/path`)}
-          className="text-sm font-medium text-ink-soft hover:text-rust"
+          aria-label="Exit lesson"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-parchment-line bg-parchment-card text-base leading-none text-ink-soft hover:text-rust"
         >
-          ✕ Exit
+          ✕
         </button>
-        <span className="text-sm font-medium text-ink-faint">
-          Step {stepIndex + 1} of {steps.length}
-        </span>
       </div>
-      <div className="mb-6 h-2.5 w-full overflow-hidden rounded-full bg-parchment-deep">
-        <div className="h-full rounded-full bg-rust transition-all" style={{ width: `${progressPct}%` }} />
+      <p className="text-xs text-ink-faint">
+        Step {stepIndex + 1} of {steps.length}
+      </p>
+      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-parchment-deep">
+        <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${progressPct}%` }} />
       </div>
-
-      <h1 className="font-serif text-3xl font-bold text-ink">{lesson.title}</h1>
+      <div className="mt-2 flex justify-center gap-1.5" aria-hidden="true">
+        {steps.map((s, i) => (
+          <span
+            key={s.id}
+            className={`h-2 w-2 rounded-full ${
+              i < stepIndex ? 'bg-gold' : i === stepIndex ? 'step-dot-now bg-rust' : 'bg-parchment-line'
+            }`}
+          />
+        ))}
+      </div>
 
       {step.kind === 'reading' ? (
         <ReadingStep
@@ -230,6 +250,18 @@ export default function LessonPlayer() {
           advanceLabel={stepIndex + 1 < steps.length ? 'Continue →' : 'Finish lesson'}
           onAdvance={goNext}
         />
+      ) : step.kind === 'diagram' ? (
+        <div className="card mt-4 px-5 py-6">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gold">A picture of how it worked</p>
+          <h2 className="mt-1 font-serif text-2xl font-bold text-ink">{step.title}</h2>
+          <div className="mt-4">
+            <Diagram diagramId={step.diagramId} />
+          </div>
+          <p className="mt-3 text-base leading-relaxed text-ink-soft">{step.caption}</p>
+          <button type="button" className="btn-primary mt-6 w-full" onClick={goNext}>
+            {stepIndex + 1 < steps.length ? 'Continue →' : 'Finish lesson'}
+          </button>
+        </div>
       ) : (
         <div
           className={`card mt-4 px-5 py-6 ${

@@ -27,6 +27,14 @@
               "body": "Long before Egypt was one country, it was two. Upper Egypt lay to the south, along the narrow valley of the Nile, and Lower Egypt lay to the north, where the river fans out into the wide delta. Each had its own king, its own crown, and its own god. Then, around 3100 BCE, a king named Narmer — also remembered as Menes — brought the two lands together under a single crown. He wore the white crown of the south and the red crown of the north, joined into one double crown, and from that day Egypt was a single kingdom."
             },
             {
+              "kind": "diagram",
+              "id": "egypt-1-1-d1",
+              "title": "One Crown from Two",
+              "diagramId": "double-crown",
+              "caption": "The white crown of the south and the red crown of the north, joined into one double crown — Narmer's sign that the Two Lands were one kingdom.",
+              "conceptId": "egypt-unification-3100"
+            },
+            {
               "conceptId": "egypt-unification-3100",
               "correctIndex": 0,
               "explanation": "Around 3100 BCE, Narmer (also called Menes) united Upper and Lower Egypt into a single kingdom.",
@@ -94,6 +102,14 @@
               "id": "egypt-1-1-r2",
               "title": "The River That Made It Possible",
               "body": "What made it all possible was the river. Every summer the Nile rose and flooded its banks, leaving behind a layer of rich, dark soil. Farmers planted in that soil, and the harvests were so reliable that Egypt could feed cities, armies, and builders. The pharaohs — the kings of Egypt — ruled as the link between the gods and the people, and their power rested on the river that never failed them."
+            },
+            {
+              "kind": "diagram",
+              "id": "egypt-1-1-d2",
+              "title": "The Flood That Fed Egypt",
+              "diagramId": "nile-flood-cycle",
+              "caption": "Each summer the Nile flooded, leaving rich, dark soil. Farmers planted, harvests were reliable, and Egypt could feed its cities, armies, and builders.",
+              "conceptId": "egypt-nile-flood"
             },
             {
               "answer": true,

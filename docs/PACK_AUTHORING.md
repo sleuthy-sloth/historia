@@ -105,6 +105,7 @@ square portrait, ideally WebP.
 | Kind | What it is | Required fields |
 |---|---|---|
 | `reading` | Prose the learner reads | `title`, `body`, optional `image` |
+| `diagram` | A hand-built picture of how something worked (one of the built-in diagrams) | `title`, `diagramId`, `caption` |
 | `multiple-choice` | Pick one answer | `question`, `options` (≥2), `correctIndex`, `explanation` |
 | `true-false` | True or false | `statement`, `answer`, `explanation` |
 | `ordering` | Put events in order (given in correct order in the data) | `question`, `events` (≥3, each `label` + `year`), `explanation` |

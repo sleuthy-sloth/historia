@@ -20,6 +20,14 @@ import type { Civilization, ContentImage } from '../lib/types'
  * listen steps, which hide their speaker button) or when the browser has
  * no speech synthesis, so it can never be a broken button.
  */
+const YEAR_PATTERN = /\d{1,4}\s*(?:BCE|CE)/
+
+/** The first year-like token in a beat ("753 BCE"), if it has one — set big as display type. */
+function firstYear(beat: string): string | null {
+  const match = YEAR_PATTERN.exec(beat)
+  return match ? match[0] : null
+}
+
 export default function ReadingStep({
   title,
   body,
@@ -102,56 +110,62 @@ export default function ReadingStep({
     onAdvance()
   }
 
+  const listenPillClass =
+    'inline-flex items-center gap-1.5 rounded-full border border-gold bg-parchment-card px-3 py-1.5 text-sm font-semibold text-rust-dark transition-all hover:bg-gold-pale active:scale-[0.98]'
+
+  // The narration control sits in the beat footer, next to the beat count,
+  // mockup style — a Listen pill when idle, Pause/Stop while playing,
+  // Resume/Stop while paused.
+  const listenControls = canNarrate ? (
+    <div className="flex flex-wrap items-center justify-end gap-2">
+      {narrState === 'idle' && (
+        <button type="button" className={listenPillClass} onClick={startNarration}>
+          <svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true">
+            <path d="M0 0 L11 6 L0 12 Z" />
+          </svg>
+          Listen
+        </button>
+      )}
+      {narrState === 'playing' && (
+        <>
+          <button type="button" className={listenPillClass} onClick={pauseNarration}>
+            ⏸ Pause
+          </button>
+          <button type="button" className={listenPillClass} onClick={stopNarration}>
+            ■ Stop
+          </button>
+        </>
+      )}
+      {narrState === 'paused' && (
+        <>
+          <button type="button" className={listenPillClass} onClick={resumeNarration}>
+            ▶ Resume
+          </button>
+          <button type="button" className={listenPillClass} onClick={stopNarration}>
+            ■ Stop
+          </button>
+        </>
+      )}
+    </div>
+  ) : null
+
+  const narrStatus =
+    narrState === 'playing'
+      ? `Listening… beat ${narrBeat + 1} of ${beats.length}`
+      : narrState === 'paused'
+        ? `Paused at beat ${narrBeat + 1} of ${beats.length}`
+        : null
+
   return (
     <div className="card mt-4 px-5 py-6">
-      <h2 className="font-serif text-2xl font-bold text-ink">{title}</h2>
-      {canNarrate && (
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {narrState === 'idle' && (
-            <button type="button" className="btn-ghost" onClick={startNarration}>
-              🔊 Listen to this lesson
-            </button>
-          )}
-          {narrState === 'playing' && (
-            <>
-              <button type="button" className="btn-ghost" onClick={pauseNarration}>
-                ⏸ Pause
-              </button>
-              <button type="button" className="btn-ghost" onClick={stopNarration}>
-                ■ Stop
-              </button>
-              <span className="text-sm text-ink-faint">
-                Listening… beat {narrBeat + 1} of {beats.length}
-              </span>
-            </>
-          )}
-          {narrState === 'paused' && (
-            <>
-              <button type="button" className="btn-ghost" onClick={resumeNarration}>
-                ▶ Resume
-              </button>
-              <button type="button" className="btn-ghost" onClick={stopNarration}>
-                ■ Stop
-              </button>
-              <span className="text-sm text-ink-faint">
-                Paused at beat {narrBeat + 1} of {beats.length}
-              </span>
-            </>
-          )}
-          {narrError && (
-            <span className="text-sm text-ink-faint">
-              Couldn&rsquo;t play audio in this browser — the text is above.
-            </span>
-          )}
-        </div>
-      )}
+      <h2 className="text-xs font-semibold uppercase tracking-widest text-gold">{title}</h2>
       {image && (
         <figure className="mt-4">
           <img
             src={image.url}
             alt={image.caption}
             loading="lazy"
-            className="w-full rounded-xl"
+            className="w-full rounded-xl border border-parchment-line shadow-card"
             onError={(e) => {
               ;(e.target as HTMLImageElement).style.display = 'none'
             }}
@@ -171,25 +185,36 @@ export default function ReadingStep({
         {beats.slice(0, revealed).map((beat, i) => {
           const isFirst = i === 0
           const withMascot = (i + 1) % 3 === 0
+          const year = firstYear(beat)
           // The mascot row carries the top margin itself; a bare beat
           // carries its own. The first beat always gets the drop cap.
+          // A beat with a year gets the year set big above its text.
           const beatClass = `beat-in font-serif text-lg leading-relaxed text-ink ${
             isFirst ? 'drop-cap' : ''
-          } ${withMascot ? '' : isFirst ? 'mt-3' : 'mt-4'}`
+          } ${year ? 'mt-2' : ''}`
           const text = (
-            <p key={i} className={beatClass}>
-              {boldFirstYear(beat).map((seg, j) =>
-                seg.bold ? (
-                  <strong key={j} className="text-rust">
-                    {seg.text}
-                  </strong>
-                ) : (
-                  <span key={j}>{seg.text}</span>
-                ),
-              )}
-            </p>
+            <div>
+              {year ? <p className="display-date beat-in">{year}</p> : null}
+              <p className={beatClass}>
+                {boldFirstYear(beat).map((seg, j) =>
+                  seg.bold ? (
+                    <strong key={j} className="text-rust">
+                      {seg.text}
+                    </strong>
+                  ) : (
+                    <span key={j}>{seg.text}</span>
+                  ),
+                )}
+              </p>
+            </div>
           )
-          if (!withMascot) return text
+          if (!withMascot) {
+            return (
+              <div key={i} className={isFirst ? 'mt-3' : 'mt-4'}>
+                {text}
+              </div>
+            )
+          }
           return (
             <div key={i} className="mt-4 flex items-start gap-3">
               <span className="mt-1 shrink-0">
@@ -203,21 +228,39 @@ export default function ReadingStep({
 
       {!allRevealed ? (
         <div className="mt-6">
-          <p className="text-center text-sm text-ink-faint">
-            Beat {revealed} of {beats.length}
-          </p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm text-ink-faint">
+              Beat {revealed} of {beats.length}
+            </p>
+            {listenControls}
+          </div>
+          {narrStatus ? <p className="mt-1 text-right text-xs text-ink-faint">{narrStatus}</p> : null}
+          {narrError ? (
+            <p className="mt-1 text-right text-xs text-ink-faint">
+              Couldn&rsquo;t play audio in this browser — the text is above.
+            </p>
+          ) : null}
           <button
             type="button"
-            className="btn-primary mt-2 w-full"
+            className="btn-ghost mt-3 w-full"
             onClick={() => setRevealed((r) => Math.min(r + 1, beats.length))}
           >
             Keep reading →
           </button>
         </div>
       ) : (
-        <button type="button" className="btn-primary mt-6 w-full" onClick={handleAdvance}>
-          {advanceLabel}
-        </button>
+        <div className="mt-6">
+          {listenControls ? <div className="mb-3 flex justify-end">{listenControls}</div> : null}
+          {narrStatus ? <p className="mb-2 text-right text-xs text-ink-faint">{narrStatus}</p> : null}
+          {narrError ? (
+            <p className="mb-2 text-right text-xs text-ink-faint">
+              Couldn&rsquo;t play audio in this browser — the text is above.
+            </p>
+          ) : null}
+          <button type="button" className="btn-primary w-full" onClick={handleAdvance}>
+            {advanceLabel}
+          </button>
+        </div>
       )}
     </div>
   )
