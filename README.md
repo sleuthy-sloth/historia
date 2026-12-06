@@ -43,6 +43,22 @@ cheer your right answers, and celebrate when you finish a lesson.
 | <img src="public/images/mascots/augustus.webp" alt="Augustus" width="120"> | <img src="public/images/mascots/cleopatra.webp" alt="Cleopatra" width="120"> | <img src="public/images/mascots/alexander.webp" alt="Alexander the Great" width="120"> | <img src="public/images/mascots/justinian.webp" alt="Justinian" width="120"> | <img src="public/images/mascots/wu.webp" alt="Emperor Wu" width="120"> | <img src="public/images/mascots/cyrus.webp" alt="Cyrus the Great" width="120"> |
 | **Augustus**<br>Rome | **Cleopatra**<br>Egypt | **Alexander**<br>Greece | **Justinian**<br>Byzantium | **Emperor Wu**<br>Han China | **Cyrus**<br>Persia |
 
+## Screenshots
+
+The same app, on desktop and on your phone:
+
+![Historia on desktop](docs/screenshots/home-desktop.png)
+
+| | |
+|---|---|
+| ![Augustus greets you on the Rome intro](docs/screenshots/mascot.gif) | ![Reading comes one beat at a time](docs/screenshots/reading-beats.gif) |
+| Augustus bobs hello on every intro screen | Tap to reveal the story, beat by beat — your guide pops in along the way |
+
+| | | | |
+|---|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Rome intro](docs/screenshots/intro.png) | ![Lesson intro](docs/screenshots/lesson.png) | ![Settings](docs/screenshots/settings.png) |
+| Home | A guide's greeting | Starting a lesson | Text size, motion, account |
+
 ## How it works
 
 - **Paths, not quizzes.** Each civilization is a path. Eras are chapters. Lessons are
