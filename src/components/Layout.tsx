@@ -28,6 +28,11 @@ export default function Layout() {
     }
   }, [location.pathname])
 
+  // Start each page at the top so a new route always feels like arriving.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
+
   return (
     <div className="min-h-screen bg-parchment">
       {/* Desktop sidebar */}
@@ -62,9 +67,11 @@ export default function Layout() {
         </Link>
       </header>
 
-      {/* Content */}
-      <main className="mx-auto w-full max-w-2xl px-4 pb-24 pt-6 lg:ml-64 lg:max-w-3xl lg:px-10 lg:pb-12 lg:pt-10 xl:mx-0 xl:max-w-4xl">
-        <Outlet />
+      {/* Content — keyed by path so each route fades + slides in. */}
+      <main className="mx-auto w-full max-w-2xl px-4 pb-24 pt-6 lg:ml-64 lg:max-w-3xl lg:px-10 lg:pb-12 lg:pt-10 xl:ml-64 xl:max-w-4xl">
+        <div key={location.pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
 
       {/* Mobile bottom nav */}

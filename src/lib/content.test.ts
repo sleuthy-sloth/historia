@@ -1,6 +1,8 @@
 // @vitest-environment node
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { CIVILIZATIONS, allLessons, getCivilization } from './content'
+import { CIVILIZATIONS, allLessons, getCivilization, heroImageUrl } from './content'
 import { QUESTION_KINDS } from './types'
 
 describe('civilization packs', () => {
@@ -136,6 +138,29 @@ describe('intro lessons (one per other civilization)', () => {
       for (const era of civ.eras.slice(1)) {
         expect(era.lessons.length).toBe(0)
       }
+    }
+  })
+})
+
+describe('intros and hero art', () => {
+  it('gives every civilization a distinct opening line and a full intro paragraph', () => {
+    const taglines = new Set<string>()
+    for (const civ of CIVILIZATIONS) {
+      expect(civ.tagline.trim().length).toBeGreaterThan(0)
+      expect(civ.intro.trim().length).toBeGreaterThan(50)
+      expect(civ.intro).not.toBe(civ.tagline)
+      taglines.add(civ.tagline)
+    }
+    expect(taglines.size).toBe(CIVILIZATIONS.length)
+  })
+
+  it('gives every civilization hero art that exists on disk', () => {
+    for (const civ of CIVILIZATIONS) {
+      const rel = civ.heroImage ?? `images/civilizations/${civ.id}.webp`
+      expect(rel).toMatch(/^images\/civilizations\/[a-z]+\.webp$/)
+      const file = fileURLToPath(new URL(`../../public/${rel}`, import.meta.url))
+      expect(existsSync(file)).toBe(true)
+      expect(heroImageUrl(civ)).toContain(rel)
     }
   })
 })

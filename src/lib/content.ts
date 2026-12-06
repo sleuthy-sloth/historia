@@ -76,3 +76,9 @@ export function nextLessonOnPath(civId: string, lessonId: string): Lesson | unde
 export function lessonCount(civ: Civilization): number {
   return civ.eras.reduce((n, e) => n + e.lessons.length, 0)
 }
+
+/** URL of a civilization's hero art, resolved against the app base. */
+export function heroImageUrl(civ: Civilization): string {
+  const rel = civ.heroImage ?? `images/civilizations/${civ.id}.webp`
+  return `${import.meta.env.BASE_URL}${rel}`
+}

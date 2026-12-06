@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CIVILIZATIONS, lessonCount } from '../lib/content'
+import { CIVILIZATIONS, heroImageUrl, lessonCount } from '../lib/content'
 import { getDueConcepts } from '../lib/db'
 import { useCompletions } from '../lib/useProgress'
 
@@ -50,13 +50,25 @@ export default function Home() {
 
       <h2 className="mb-3 font-serif text-2xl font-bold text-ink">Choose a civilization</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {CIVILIZATIONS.map((civ) => {
+        {CIVILIZATIONS.map((civ, i) => {
           const total = lessonCount(civ)
           const done = civ.eras.reduce((n, e) => n + e.lessons.filter((l) => completions.has(l.id)).length, 0)
           const pct = total === 0 ? 0 : Math.round((done / total) * 100)
           return (
-            <Link key={civ.id} to={`/civ/${civ.id}`} className="card overflow-hidden transition-shadow hover:shadow-card">
-              <div className="h-2 w-full" style={{ backgroundColor: civ.color }} />
+            <Link
+              key={civ.id}
+              to={`/civ/${civ.id}`}
+              className="card path-node overflow-hidden transition-shadow hover:shadow-card"
+              style={{ animationDelay: `${i * 70}ms` }}
+            >
+              <div className="overflow-hidden">
+                <img
+                  src={heroImageUrl(civ)}
+                  alt={`${civ.name} — ${civ.tagline}`}
+                  loading="lazy"
+                  className="hero-img aspect-[16/9] w-full object-cover"
+                />
+              </div>
               <div className="px-5 py-4">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-serif text-2xl font-bold text-ink">{civ.name}</h3>

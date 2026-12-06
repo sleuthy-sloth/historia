@@ -30,14 +30,12 @@ export default function CivilizationPath() {
 
   return (
     <div>
-      <Link to="/" className="text-sm font-medium text-ink-soft hover:text-rust">
-        ← All civilizations
+      <Link to={`/civ/${civ.id}`} className="text-sm font-medium text-ink-soft hover:text-rust">
+        ← {civ.name} intro
       </Link>
       <header className="mt-2">
-        <div className="h-2 w-24 rounded-full" style={{ backgroundColor: civ.color }} />
-        <h1 className="mt-3 font-serif text-4xl font-bold text-ink">{civ.name}</h1>
+        <h1 className="font-serif text-4xl font-bold text-ink">{civ.name}</h1>
         <p className="text-sm font-semibold uppercase tracking-wide text-ink-faint">{civ.spanLabel}</p>
-        <p className="mt-2 leading-relaxed text-ink-soft">{civ.intro}</p>
         <p className="mt-2 text-sm font-medium text-ink-soft">
           {done} of {total} lessons complete
         </p>
@@ -57,7 +55,11 @@ export default function CivilizationPath() {
                 Lessons for this era are being written — check back in a future content pack.
               </p>
             ) : (
-              <ol className="flex flex-col gap-3">
+              <ol className="relative flex flex-col gap-3">
+                <div
+                  className="path-line pointer-events-none absolute bottom-2 left-1/2 top-2 w-0.5 -translate-x-1/2 bg-parchment-line"
+                  aria-hidden="true"
+                />
                 {era.lessons.map((lesson) => {
                   const globalIndex = pathLessons.findIndex((p) => p.lesson.id === lesson.id)
                   const completed = completions.has(lesson.id)
@@ -65,7 +67,11 @@ export default function CivilizationPath() {
                   const locked = !completed && !isCurrent && firstIncompleteIndex !== -1
                   const offset = offsets[globalIndex % offsets.length]
                   return (
-                    <li key={lesson.id} className={`flex ${offset}`}>
+                    <li
+                      key={lesson.id}
+                      className={`path-node relative z-10 flex ${offset}`}
+                      style={{ animationDelay: `${globalIndex * 70}ms` }}
+                    >
                       <Link
                         to={locked ? '#' : `/lesson/${civ.id}/${lesson.id}`}
                         onClick={(e) => {
@@ -76,12 +82,14 @@ export default function CivilizationPath() {
                           completed
                             ? 'border-leaf/40 bg-green-50'
                             : isCurrent
-                              ? 'border-rust bg-parchment-card hover:border-rust-dark'
+                              ? 'node-current border-rust bg-parchment-card hover:border-rust-dark'
                               : 'border-parchment-line bg-parchment-card opacity-60'
                         }`}
                       >
                         <span
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold text-white"
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold text-white ${
+                            completed ? 'check-pop' : ''
+                          }`}
                           style={{ backgroundColor: completed ? '#4f6b3a' : isCurrent ? civ.color : '#8b7f68' }}
                         >
                           {completed ? '✓' : locked ? '🔒' : globalIndex + 1}

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import QuestionStepView from '../components/Questions'
-import { getLesson, nextLessonOnPath } from '../lib/content'
+import { getLesson, heroImageUrl, nextLessonOnPath } from '../lib/content'
 import { recordLessonCompletion, seedConceptsForLesson } from '../lib/db'
 import { checkAnswer, gradeLesson, scorePercent, type Answer } from '../lib/engine'
-import type { QuestionStep, Step } from '../lib/types'
+import { formatSpan, type QuestionStep, type Step } from '../lib/types'
 
 function isQuestion(step: Step): step is QuestionStep {
   return step.kind !== 'reading'
@@ -20,7 +20,23 @@ export default function LessonPlayer() {
   const [submitted, setSubmitted] = useState(false)
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null)
   const [finished, setFinished] = useState(false)
+  const [started, setStarted] = useState(false)
   const recordedRef = useRef(false)
+
+  // The router reuses this component when moving between lessons, so reset
+  // all per-lesson state the moment the lesson id changes (adjusting state
+  // during render, so the new lesson never flashes the old one's screen).
+  const [stateLessonId, setStateLessonId] = useState(lessonId)
+  if (lessonId !== stateLessonId) {
+    setStateLessonId(lessonId)
+    setStepIndex(0)
+    setAnswers(new Map())
+    setSubmitted(false)
+    setLastCorrect(null)
+    setFinished(false)
+    setStarted(false)
+    recordedRef.current = false
+  }
 
   const lesson = found?.lesson
   const steps = useMemo(() => lesson?.steps ?? [], [lesson])
@@ -68,18 +84,41 @@ export default function LessonPlayer() {
   const answeredCount = steps.slice(0, stepIndex).length + (submitted ? 1 : 0)
   const progressPct = steps.length === 0 ? 0 : Math.round((answeredCount / steps.length) * 100)
 
+  // -- Lesson complete: a proper celebration, not a score screen. ----------
   if (finished) {
     const pct = scorePercent(result)
     return (
       <div>
-        <div className="card px-6 py-8 text-center">
-          <p className="font-serif text-5xl">🏛️</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-ink">Lesson complete</h1>
-          <p className="mt-1 text-lg text-ink-soft">{lesson.title}</p>
-          <p className="mt-4 font-serif text-4xl font-bold text-rust">
-            {result.correct} / {result.totalQuestions}
+        <div className="overflow-hidden rounded-2xl shadow-card">
+          <img
+            src={heroImageUrl(found.civ)}
+            alt={`${found.civ.name} — ${found.civ.tagline}`}
+            className="hero-img aspect-[16/9] w-full object-cover"
+          />
+        </div>
+        <div className="card mt-4 px-6 py-8 text-center">
+          <p className="check-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-leaf text-3xl font-bold text-white">
+            ✓
           </p>
-          <p className="text-sm text-ink-soft">
+          <h1 className="mt-3 font-serif text-3xl font-bold text-ink">Lesson complete</h1>
+          <p className="mt-1 text-lg text-ink-soft">{lesson.title}</p>
+          <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2">
+            <div className="rounded-xl bg-parchment-deep px-2 py-3">
+              <p className="font-serif text-xl font-bold text-rust">
+                {result.correct}/{result.totalQuestions}
+              </p>
+              <p className="text-xs text-ink-soft">answered right</p>
+            </div>
+            <div className="rounded-xl bg-parchment-deep px-2 py-3">
+              <p className="font-serif text-xl font-bold text-rust">{lesson.concepts.length}</p>
+              <p className="text-xs text-ink-soft">ideas to remember</p>
+            </div>
+            <div className="rounded-xl bg-parchment-deep px-2 py-3">
+              <p className="font-serif text-xl font-bold text-rust">Tomorrow</p>
+              <p className="text-xs text-ink-soft">first review</p>
+            </div>
+          </div>
+          <p className="mt-3 text-sm text-ink-soft">
             {pct}% correct{result.wrongStepIds.length > 0 ? ` — ${result.wrongStepIds.length} to revisit in review` : ' — a clean run!'}
           </p>
           <div className="mx-auto mt-5 max-w-md rounded-xl bg-parchment-deep px-4 py-3 text-left text-sm">
@@ -92,20 +131,61 @@ export default function LessonPlayer() {
               ))}
             </ul>
             <p className="mt-2 text-ink-soft">
-              These ideas will come back for a quick recall in a day or so — that&rsquo;s how they stick.
+              These ideas will come back for a quick recall tomorrow — that&rsquo;s how they stick.
             </p>
           </div>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
             {nextLesson && civId ? (
               <button type="button" className="btn-primary" onClick={() => navigate(`/lesson/${civId}/${nextLesson.id}`)}>
-                Next lesson: {nextLesson.title} →
+                Continue the journey: {nextLesson.title} →
               </button>
             ) : null}
-            <Link to={`/civ/${civId}`} className="btn-ghost">
+            <Link to={`/civ/${civId}/path`} className="btn-ghost">
               Back to the {found.civ.name} path
             </Link>
           </div>
         </div>
+      </div>
+    )
+  }
+
+  // -- Setting the scene: the lesson's own arrival screen. ----------------
+  if (!started) {
+    return (
+      <div>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(`/civ/${civId}/path`)}
+            className="text-sm font-medium text-ink-soft hover:text-rust"
+          >
+            ✕ Exit
+          </button>
+          <span className="text-sm font-medium text-ink-faint">
+            {found.era.title} · {formatSpan(found.era.startYear, found.era.endYear)}
+          </span>
+        </div>
+        <div className="overflow-hidden rounded-2xl shadow-card">
+          <img
+            src={heroImageUrl(found.civ)}
+            alt={`${found.civ.name} — ${found.civ.tagline}`}
+            className="hero-img aspect-[16/9] w-full object-cover"
+          />
+        </div>
+        <div className="card mt-4 px-5 py-6 text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
+            {found.era.title} · {formatSpan(found.era.startYear, found.era.endYear)}
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-bold text-ink">{lesson.title}</h1>
+          <p className="mt-2 leading-relaxed text-ink-soft">{lesson.summary}</p>
+          <p className="mt-2 text-sm text-ink-faint">
+            {steps.length} steps · {questions.length} questions · {lesson.concepts.length} ideas to remember
+          </p>
+          <button type="button" className="btn-primary mt-5 w-full py-4 text-lg" onClick={() => setStarted(true)}>
+            Start lesson →
+          </button>
+        </div>
+        <p className="mt-4 text-center text-sm leading-relaxed text-ink-soft">{found.era.summary}</p>
       </div>
     )
   }
@@ -117,10 +197,10 @@ export default function LessonPlayer() {
       <div className="mb-4 flex items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => navigate(`/civ/${civId}`)}
+          onClick={() => navigate(`/civ/${civId}/path`)}
           className="text-sm font-medium text-ink-soft hover:text-rust"
         >
-          ✕ Exit lesson
+          ✕ Exit
         </button>
         <span className="text-sm font-medium text-ink-faint">
           Step {stepIndex + 1} of {steps.length}
@@ -161,7 +241,11 @@ export default function LessonPlayer() {
           </button>
         </div>
       ) : (
-        <div className="card mt-4 px-5 py-6">
+        <div
+          className={`card mt-4 px-5 py-6 ${
+            submitted ? (lastCorrect ? 'feedback-correct' : 'feedback-wrong') : ''
+          }`}
+        >
           <p className="font-serif text-xl font-bold leading-snug text-ink">
             {step.kind === 'true-false' ? step.statement : step.kind === 'fill-blank' ? step.question.replace('___', ' ______ ') : step.question}
           </p>
@@ -176,7 +260,7 @@ export default function LessonPlayer() {
           </div>
           {submitted && (
             <div className={`mt-5 rounded-xl px-4 py-3 ${lastCorrect ? 'bg-green-100' : 'bg-red-100'}`}>
-              <p className="font-bold">{lastCorrect ? '✓ Correct' : '✗ Not quite'}</p>
+              <p className="check-pop font-bold">{lastCorrect ? '✓ Correct' : '✗ Not quite'}</p>
               <p className="mt-1 text-sm leading-relaxed">{step.explanation}</p>
               <button type="button" className="btn-primary mt-3 w-full" onClick={goNext}>
                 {stepIndex + 1 < steps.length ? 'Continue →' : 'See your results'}

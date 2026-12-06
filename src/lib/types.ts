@@ -242,6 +242,8 @@ export const civilizationSchema = z.object({
   name: z.string().min(1),
   tagline: z.string().min(1),
   intro: z.string().min(1),
+  /** Relative path (under public/) to the civilization's hero art, e.g. "images/civilizations/rome.webp". */
+  heroImage: z.string().min(1).optional(),
   /** Hex accent color used on the civilization's cards and path, e.g. "#a44a24". */
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'color must be a #rrggbb hex value'),
   /** A short label for the civilization's span, e.g. "753 BCE – 476 CE". */
