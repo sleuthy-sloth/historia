@@ -220,6 +220,9 @@ export const mascotSchema = z.object({
   title: z.string().min(1),
   /** Relative path (under public/) to the mascot art, e.g. "images/mascots/augustus.webp". */
   image: z.string().min(1),
+  /** Absolute URL the server gives for the mascot art (e.g. "/packs/rome/images/mascot.webp").
+      Present only for server-loaded packs; the frontend prefers it over `image`. */
+  imageUrl: z.string().optional(),
   /** The greeting shown on the civilization intro screen. */
   greeting: z.string().min(1),
   /** Short lines shown on correct answers, rotated. */
@@ -264,6 +267,9 @@ export const civilizationSchema = z.object({
   intro: z.string().min(1),
   /** Relative path (under public/) to the civilization's hero art, e.g. "images/civilizations/rome.webp". */
   heroImage: z.string().min(1).optional(),
+  /** Absolute URL the server gives for the hero art (e.g. "/packs/rome/images/hero.webp").
+      Present only for server-loaded packs; the frontend prefers it over `heroImage`. */
+  heroImageUrl: z.string().optional(),
   /** The civilization's mascot — a famous ruler who guides the learner. */
   mascot: mascotSchema,
   /** Hex accent color used on the civilization's cards and path, e.g. "#a44a24". */

@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Mascot from '../components/Mascot'
-import { CIVILIZATIONS, heroImageUrl, lessonCount } from '../lib/content'
+import { heroImageUrl, lessonCount, usePacks } from '../lib/content'
 import { getDueConcepts } from '../lib/db'
 import { useCompletions } from '../lib/useProgress'
 
 export default function Home() {
   const { completions } = useCompletions()
+  const { packs, loading } = usePacks()
   const [dueCount, setDueCount] = useState(0)
 
   useEffect(() => {
     void getDueConcepts().then((rows) => setDueCount(rows.length))
   }, [])
 
-  const totalLessons = CIVILIZATIONS.reduce((n, c) => n + lessonCount(c), 0)
-  const doneLessons = CIVILIZATIONS.reduce(
+  const totalLessons = packs.reduce((n, c) => n + lessonCount(c), 0)
+  const doneLessons = packs.reduce(
     (n, c) =>
       n + c.eras.reduce((m, e) => m + e.lessons.filter((l) => completions.has(l.id)).length, 0),
     0,
@@ -50,8 +51,22 @@ export default function Home() {
       )}
 
       <h2 className="mb-3 font-serif text-2xl font-bold text-ink">Choose a civilization</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {CIVILIZATIONS.map((civ, i) => {
+      {loading ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-busy="true">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="card overflow-hidden" aria-hidden="true">
+              <div className="aspect-[16/9] w-full animate-pulse bg-parchment-deep" />
+              <div className="px-5 py-4">
+                <div className="h-6 w-32 animate-pulse rounded bg-parchment-deep" />
+                <div className="mt-2 h-4 w-full animate-pulse rounded bg-parchment-deep" />
+              </div>
+            </div>
+          ))}
+          <p className="text-sm text-ink-soft sm:col-span-2">Loading civilizations…</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {packs.map((civ, i) => {
           const total = lessonCount(civ)
           const done = civ.eras.reduce((n, e) => n + e.lessons.filter((l) => completions.has(l.id)).length, 0)
           const pct = total === 0 ? 0 : Math.round((done / total) * 100)
@@ -92,8 +107,9 @@ export default function Home() {
               </div>
             </Link>
           )
-        })}
-      </div>
+          })}
+        </div>
+      )}
 
       <p className="mt-8 text-center text-sm text-ink-faint">
         More civilizations are added as content packs — Rome, Egypt, Byzantium, Han China, Persia, and Greece are just the beginning.

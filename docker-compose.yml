@@ -1,0 +1,27 @@
+# Historia — one-command self-hosting.
+#
+#   docker compose up
+#
+# Then open http://localhost:3000.
+#
+# Volumes:
+#   historia-data — the SQLite database (users, sessions, progress).
+#     Back it up with:  docker compose cp historia:/app/data/historia.db ./historia-backup.db
+#   ./packs (bind-mounted, read-only) — the civilization packs. Add a
+#     pack by dropping its folder into ./packs; the server picks it up
+#     without a restart.
+services:
+  historia:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - historia-data:/app/data
+      - ./packs:/app/packs:ro
+    environment:
+      # Set HISTORIA_COOKIE_SECURE=1 when you serve over HTTPS.
+      - HISTORIA_COOKIE_SECURE=0
+    restart: unless-stopped
+
+volumes:
+  historia-data:

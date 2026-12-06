@@ -8,6 +8,8 @@ import {
 /**
  * Historia's local store (IndexedDB via Dexie). Everything is on-device:
  * no account, no server, no sync. Progress survives offline use.
+ * (A self-hosted backend is a separate later pass; nothing here talks
+ * to any hosted service.)
  */
 
 export interface LessonCompletion {
@@ -37,6 +39,29 @@ class HistoriaDB extends Dexie {
 export const db = new HistoriaDB()
 
 // ---------------------------------------------------------------------------
+// Progress-change notifications
+// ---------------------------------------------------------------------------
+
+/**
+ * Listeners run after any local progress mutation (lesson completion,
+ * concept seeding/review, reset, import). The sync engine subscribes to
+ * schedule uploads; UI hooks subscribe to refresh. Local-only by design:
+ * nothing here talks to a server.
+ */
+const progressListeners = new Set<() => void>()
+
+export function onProgressChanged(listener: () => void): () => void {
+  progressListeners.add(listener)
+  return () => {
+    progressListeners.delete(listener)
+  }
+}
+
+function emitProgressChanged(): void {
+  for (const listener of progressListeners) listener()
+}
+
+// ---------------------------------------------------------------------------
 // Lessons
 // ---------------------------------------------------------------------------
 
@@ -60,6 +85,7 @@ export async function recordLessonCompletion(
     bestScore: Math.max(existing?.bestScore ?? 0, score),
     attempts: (existing?.attempts ?? 0) + 1,
   })
+  emitProgressChanged()
 }
 
 // ---------------------------------------------------------------------------
@@ -91,6 +117,7 @@ export async function seedConceptsForLesson(
       })
     }
   }
+  emitProgressChanged()
 }
 
 export async function getConceptProgress(conceptId: string): Promise<ConceptRow | undefined> {
@@ -113,10 +140,32 @@ export async function recordConceptReview(
   const existing = await db.concepts.get(conceptId)
   if (!existing) return
   await db.concepts.put(scheduleNextReview(existing, correct, now))
+  emitProgressChanged()
 }
 
 /** Wipe all progress (Settings page). */
 export async function resetAllProgress(): Promise<void> {
   await db.lessons.clear()
   await db.concepts.clear()
+  emitProgressChanged()
+}
+
+/**
+ * Replace the whole local progress store with a snapshot (file import).
+ * Used only with validated snapshots. Pass `{ silent: true }` when the
+ * replacement itself comes from a sync download — it is not a local
+ * change, so it must not trigger an upload of the same document back.
+ */
+export async function replaceAllProgress(
+  lessons: LessonCompletion[],
+  concepts: ConceptRow[],
+  options: { silent?: boolean } = {},
+): Promise<void> {
+  await db.transaction('rw', db.lessons, db.concepts, async () => {
+    await db.lessons.clear()
+    await db.concepts.clear()
+    if (lessons.length > 0) await db.lessons.bulkAdd(lessons)
+    if (concepts.length > 0) await db.concepts.bulkAdd(concepts)
+  })
+  if (!options.silent) emitProgressChanged()
 }

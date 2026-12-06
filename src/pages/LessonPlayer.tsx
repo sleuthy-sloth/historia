@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Mascot from '../components/Mascot'
 import QuestionStepView from '../components/Questions'
-import { getLesson, heroImageUrl, nextLessonOnPath, pickLine, seedFromString } from '../lib/content'
+import ReadingStep from '../components/ReadingStep'
+import { getLesson, heroImageUrl, nextLessonOnPath, pickLine, seedFromString, usePacks } from '../lib/content'
 import { recordLessonCompletion, seedConceptsForLesson } from '../lib/db'
 import { checkAnswer, gradeLesson, scorePercent, type Answer } from '../lib/engine'
 import { formatSpan, type QuestionStep, type Step } from '../lib/types'
@@ -14,6 +15,7 @@ function isQuestion(step: Step): step is QuestionStep {
 export default function LessonPlayer() {
   const { civId, lessonId } = useParams()
   const navigate = useNavigate()
+  const { loading } = usePacks()
   const found = civId && lessonId ? getLesson(civId, lessonId) : undefined
 
   const [stepIndex, setStepIndex] = useState(0)
@@ -58,6 +60,9 @@ export default function LessonPlayer() {
   }, [finished, lesson, result])
 
   if (!found || !lesson) {
+    if (loading) {
+      return <p className="text-lg text-ink-soft">Loading that lesson…</p>
+    }
     return (
       <div>
         <p className="text-lg text-ink-soft">That lesson doesn&rsquo;t exist.</p>
@@ -106,18 +111,18 @@ export default function LessonPlayer() {
           <p className="mt-1 text-lg text-ink-soft">{lesson.title}</p>
           <Mascot civ={found.civ} size="large" speech={celebrateLine} className="mx-auto mt-5 max-w-md text-left" />
           <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2">
-            <div className="rounded-xl bg-parchment-deep px-2 py-3">
-              <p className="font-serif text-xl font-bold text-rust">
+            <div className="min-w-0 rounded-xl bg-parchment-deep px-2 py-3">
+              <p className="break-words font-serif text-lg font-bold text-rust sm:text-xl">
                 {result.correct}/{result.totalQuestions}
               </p>
               <p className="text-xs text-ink-soft">answered right</p>
             </div>
-            <div className="rounded-xl bg-parchment-deep px-2 py-3">
-              <p className="font-serif text-xl font-bold text-rust">{lesson.concepts.length}</p>
+            <div className="min-w-0 rounded-xl bg-parchment-deep px-2 py-3">
+              <p className="break-words font-serif text-lg font-bold text-rust sm:text-xl">{lesson.concepts.length}</p>
               <p className="text-xs text-ink-soft">ideas to remember</p>
             </div>
-            <div className="rounded-xl bg-parchment-deep px-2 py-3">
-              <p className="font-serif text-xl font-bold text-rust">Tomorrow</p>
+            <div className="min-w-0 rounded-xl bg-parchment-deep px-2 py-3">
+              <p className="break-words font-serif text-lg font-bold text-rust sm:text-xl">Tomorrow</p>
               <p className="text-xs text-ink-soft">first review</p>
             </div>
           </div>
@@ -216,33 +221,15 @@ export default function LessonPlayer() {
       <h1 className="font-serif text-3xl font-bold text-ink">{lesson.title}</h1>
 
       {step.kind === 'reading' ? (
-        <div className="card mt-4 px-5 py-6">
-          <h2 className="font-serif text-2xl font-bold text-ink">{step.title}</h2>
-          {step.image && (
-            <figure className="mt-4">
-              <img
-                src={step.image.url}
-                alt={step.image.caption}
-                loading="lazy"
-                className="w-full rounded-xl"
-                onError={(e) => {
-                  ;(e.target as HTMLImageElement).style.display = 'none'
-                }}
-              />
-              <figcaption className="mt-2 text-xs leading-relaxed text-ink-faint">
-                {step.image.caption} <span className="italic">({step.image.credit})</span>
-              </figcaption>
-            </figure>
-          )}
-          {step.body.split('\n\n').map((para, i) => (
-            <p key={i} className="mt-4 font-serif text-lg leading-relaxed text-ink">
-              {para}
-            </p>
-          ))}
-          <button type="button" className="btn-primary mt-6 w-full" onClick={goNext}>
-            {stepIndex + 1 < steps.length ? 'Continue →' : 'Finish lesson'}
-          </button>
-        </div>
+        <ReadingStep
+          key={step.id}
+          title={step.title}
+          body={step.body}
+          image={step.image}
+          civ={found.civ}
+          advanceLabel={stepIndex + 1 < steps.length ? 'Continue →' : 'Finish lesson'}
+          onAdvance={goNext}
+        />
       ) : (
         <div
           className={`card mt-4 px-5 py-6 ${

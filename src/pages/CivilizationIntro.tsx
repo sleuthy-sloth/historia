@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Mascot from '../components/Mascot'
-import { getCivilization, heroImageUrl, lessonCount } from '../lib/content'
+import { getCivilization, heroImageUrl, lessonCount, usePacks } from '../lib/content'
+import { splitSentences } from '../lib/reading'
 import { formatSpan } from '../lib/types'
 import { useCompletions } from '../lib/useProgress'
 
@@ -11,10 +12,14 @@ import { useCompletions } from '../lib/useProgress'
  */
 export default function CivilizationIntro() {
   const { civId } = useParams()
+  const { loading } = usePacks()
   const civ = civId ? getCivilization(civId) : undefined
   const { completions } = useCompletions()
 
   if (!civ) {
+    if (loading) {
+      return <p className="text-lg text-ink-soft">Loading that civilization…</p>
+    }
     return (
       <div>
         <p className="text-lg text-ink-soft">That civilization doesn&rsquo;t exist yet.</p>
@@ -47,7 +52,15 @@ export default function CivilizationIntro() {
         <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">{civ.spanLabel}</p>
         <h1 className="mt-1 font-serif text-5xl font-bold leading-none text-ink">{civ.name}</h1>
         <Mascot civ={civ} size="large" speech={civ.mascot.greeting} className="mt-4" />
-        <p className="mt-3 leading-relaxed text-ink-soft">{civ.intro}</p>
+        {/* The intro as short stacked lines, not one block — the mascot
+            greeting above is the opener, these are the story in breaths. */}
+        <div className="mt-4 space-y-3">
+          {splitSentences(civ.intro).map((sentence, i) => (
+            <p key={i} className="font-serif text-lg leading-relaxed text-ink-soft">
+              {sentence}
+            </p>
+          ))}
+        </div>
       </header>
 
       <section className="mt-8">

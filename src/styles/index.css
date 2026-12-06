@@ -44,6 +44,40 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
+/* Settings (v4) — applied to the document root by src/lib/settings.  */
+/* ------------------------------------------------------------------ */
+
+/* Text size "Large": scales the root font, so all rem-based text grows. */
+.text-size-large {
+  font-size: 112.5%;
+}
+
+/* Reading beats: a drop cap on the first beat of a step. */
+.drop-cap::first-letter {
+  float: left;
+  padding-right: 0.12em;
+  font-size: 2.7em;
+  font-weight: 700;
+  line-height: 0.95;
+  color: #a44a24;
+}
+
+/* Beat reveal: each newly shown beat fades + rises in. */
+@keyframes beat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.beat-in {
+  animation: beat-in 0.3s ease-out both;
+}
+
+/* ------------------------------------------------------------------ */
 /* Motion (v2) — CSS only, no libraries.                              */
 /* ------------------------------------------------------------------ */
 
@@ -197,4 +231,13 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The same stillness, switched on by the "Reduce motion" setting. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

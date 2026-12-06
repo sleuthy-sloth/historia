@@ -5,8 +5,10 @@ import {
   getAllConceptProgress,
   getDueConcepts,
   getLessonCompletion,
+  onProgressChanged,
   recordConceptReview,
   recordLessonCompletion,
+  replaceAllProgress,
   resetAllProgress,
   seedConceptsForLesson,
 } from './db'
@@ -55,5 +57,33 @@ describe('progress store (Dexie + fake-indexeddb)', () => {
     await resetAllProgress()
     expect(await db.lessons.count()).toBe(0)
     expect(await db.concepts.count()).toBe(0)
+  })
+
+  it('notifies listeners when progress changes, and stops after unsubscribe', async () => {
+    let count = 0
+    const off = onProgressChanged(() => {
+      count += 1
+    })
+    await recordLessonCompletion('rome-1-1', 80)
+    expect(count).toBe(1)
+    await seedConceptsForLesson('rome-1-1', ['c1'], { c1: true })
+    expect(count).toBe(2)
+    await recordConceptReview('c1', true)
+    expect(count).toBe(3)
+    off()
+    await recordLessonCompletion('rome-1-1', 90)
+    expect(count).toBe(3)
+  })
+
+  it('does not notify on a silent replace (sync download)', async () => {
+    let count = 0
+    const off = onProgressChanged(() => {
+      count += 1
+    })
+    await replaceAllProgress([], [], { silent: true })
+    expect(count).toBe(0)
+    await replaceAllProgress([], [])
+    expect(count).toBe(1)
+    off()
   })
 })

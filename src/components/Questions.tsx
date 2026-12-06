@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { seededShuffle, type Answer } from '../lib/engine'
 import { speak, speechSupported } from '../lib/speech'
+import { useSettings } from '../lib/settings'
 import type {
   FillBlankStep,
   ListenStep,
@@ -333,6 +334,7 @@ function FillBlank({ step, submitted, wasCorrect, onSubmit }: QuestionProps & { 
 function Listen({ step, submitted, onSubmit }: QuestionProps & { step: ListenStep }) {
   const [selected, setSelected] = useState<number | null>(null)
   const [speaking, setSpeaking] = useState(false)
+  const { sound } = useSettings()
 
   const hear = async () => {
     setSpeaking(true)
@@ -342,10 +344,16 @@ function Listen({ step, submitted, onSubmit }: QuestionProps & { step: ListenSte
 
   return (
     <div>
-      <button type="button" onClick={hear} className="btn-ghost w-full py-3 text-lg" disabled={speaking}>
-        {speaking ? '🔊 Speaking…' : '🔊 Hear it'}
-      </button>
-      {!speechSupported() && <p className="mt-2 text-sm text-ink-faint">Your browser does not support spoken audio, so the word is shown below instead: <strong>{step.word}</strong></p>}
+      {sound ? (
+        <button type="button" onClick={hear} className="btn-ghost w-full py-3 text-lg" disabled={speaking}>
+          {speaking ? '🔊 Speaking…' : '🔊 Hear it'}
+        </button>
+      ) : (
+        <p className="rounded-xl bg-parchment-deep px-4 py-3 text-sm leading-relaxed">
+          Sound is off in Settings, so the word is shown instead: <strong>{step.word}</strong>
+        </p>
+      )}
+      {sound && !speechSupported() && <p className="mt-2 text-sm text-ink-faint">Your browser does not support spoken audio, so the word is shown below instead: <strong>{step.word}</strong></p>}
       <div className="mt-4 flex flex-col gap-2">
         {step.options.map((opt, i) => {
           const state: 'idle' | 'correct' | 'wrong' = !submitted

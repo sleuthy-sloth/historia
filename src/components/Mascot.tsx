@@ -1,5 +1,6 @@
 import type { Civilization } from '../lib/types'
 import { mascotImageUrl } from '../lib/content'
+import { useSettings } from '../lib/settings'
 
 type MascotSize = 'tiny' | 'small' | 'large'
 
@@ -13,7 +14,8 @@ const SIZES: Record<MascotSize, string> = {
  * A civilization's mascot — the famous ruler who guides the learner.
  * Round portrait (the bob animation is disabled for prefers-reduced-motion
  * by the global rule in index.css). Pass `speech` to put the mascot's words
- * in a speech bubble next to the portrait.
+ * in a speech bubble next to the portrait — unless the learner switched
+ * mascot chatter off in Settings, in which case only the portrait shows.
  */
 export default function Mascot({
   civ,
@@ -28,6 +30,7 @@ export default function Mascot({
   className?: string
 }) {
   const m = civ.mascot
+  const { mascotChatter } = useSettings()
   const portrait = (
     <img
       src={mascotImageUrl(civ)}
@@ -38,7 +41,8 @@ export default function Mascot({
 
   // No speech: just the portrait. A <span> (not a <div>) so this stays valid
   // inside <p> elements, e.g. the correct-answer encouragement line.
-  if (!speech) return <span className={className}>{portrait}</span>
+  // Mascot chatter off in Settings also silences the speech bubble.
+  if (!speech || !mascotChatter) return <span className={className}>{portrait}</span>
 
   return (
     <div className={`flex items-start gap-3 ${className}`}>

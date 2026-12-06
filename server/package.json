@@ -1,0 +1,29 @@
+{
+  "name": "historia-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Historia self-hosted backend: auth, pack API, progress sync, static frontend hosting.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts",
+    "dev": "node --watch src/index.ts",
+    "test": "node --test test/*.check.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fastify/static": "^8.2.0",
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "fastify": "^5.3.2",
+    "zod": "^3.23.8"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}

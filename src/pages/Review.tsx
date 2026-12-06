@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { allLessons } from '../lib/content'
+import { allLessons, usePacks } from '../lib/content'
 import { getAllConceptProgress, getDueConcepts, recordConceptReview, type ConceptRow } from '../lib/db'
 import { daysUntilReview } from '../lib/review'
 
@@ -24,6 +24,7 @@ function buildConceptIndex(): Map<string, { prompt: string; answer: string; less
 }
 
 export default function Review() {
+  const { packs } = usePacks()
   const [due, setDue] = useState<ConceptEntry[]>([])
   const [all, setAll] = useState<ConceptRow[]>([])
   const [loaded, setLoaded] = useState(false)
@@ -48,7 +49,9 @@ export default function Review() {
 
   useEffect(() => {
     void load()
-  }, [])
+    // Rebuild when the pack list changes (server packs arriving after mount).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [packs])
 
   const entry = due[current]
   const nextInDays = useMemo(() => {

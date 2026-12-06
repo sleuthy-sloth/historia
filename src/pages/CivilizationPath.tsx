@@ -1,15 +1,19 @@
 import { Link, useParams } from 'react-router-dom'
 import Mascot from '../components/Mascot'
-import { getCivilization, lessonCount } from '../lib/content'
+import { getCivilization, lessonCount, usePacks } from '../lib/content'
 import { formatSpan } from '../lib/types'
 import { useCompletions } from '../lib/useProgress'
 
 export default function CivilizationPath() {
   const { civId } = useParams()
+  const { loading } = usePacks()
   const civ = civId ? getCivilization(civId) : undefined
   const { completions } = useCompletions()
 
   if (!civ) {
+    if (loading) {
+      return <p className="text-lg text-ink-soft">Loading that path…</p>
+    }
     return (
       <div>
         <p className="text-lg text-ink-soft">That civilization doesn&rsquo;t exist yet.</p>

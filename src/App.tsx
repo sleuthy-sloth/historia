@@ -5,6 +5,7 @@ import CivilizationIntro from './pages/CivilizationIntro'
 import CivilizationPath from './pages/CivilizationPath'
 import LessonPlayer from './pages/LessonPlayer'
 import Review from './pages/Review'
+import Settings from './pages/Settings'
 import About from './pages/About'
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/civ/:civId/path" element={<CivilizationPath />} />
         <Route path="/lesson/:civId/:lessonId" element={<LessonPlayer />} />
         <Route path="/review" element={<Review />} />
+        <Route path="/settings" element={<Settings />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<Home />} />
       </Route>
