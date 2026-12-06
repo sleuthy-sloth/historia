@@ -19,9 +19,15 @@ applySettings()
 initPacks()
 initSync()
 
+// The router's base is the build's base path: '/historia/' for the GitHub
+// Pages demo, '/' for a self-hosted instance. Without it, links escape the
+// demo's subpath (e.g. /civ/rome instead of /historia/civ/rome), which
+// breaks on refresh or share — the app only worked via in-app navigation.
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <App />
     </BrowserRouter>
   </React.StrictMode>,

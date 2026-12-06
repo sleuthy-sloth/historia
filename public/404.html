@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Historia</title>
+    <!--
+      Single Page Apps for GitHub Pages (https://github.com/rafgraph/spa-github-pages).
+      GitHub Pages has no server-side fallback, so a fresh visit to a deep link
+      like /historia/lesson/rome/rome-1-1 would 404. Pages serves this file
+      instead; it redirects to /historia/?/lesson/rome/rome-1-1, and the
+      decoder in index.html restores the real path before the router runs.
+      segmentCount = 1 because the demo lives under one path segment (/historia/).
+      The self-hosted server has its own SPA fallback, so this file is never
+      served there — it is harmless in that build.
+    -->
+    <script>
+      (function () {
+        var segmentCount = 1;
+        var l = window.location;
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            l.pathname
+              .split('/')
+              .slice(0, 1 + segmentCount)
+              .join('/') +
+            '/?/' +
+            l.pathname
+              .slice(1)
+              .split('/')
+              .slice(segmentCount)
+              .join('/')
+              .replace(/&/g, '~and~') +
+            (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+            l.hash,
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

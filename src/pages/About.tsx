@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { resetAllProgress } from '../lib/db'
+import { useServerMode } from '../lib/api'
 
 export default function About() {
   const [confirming, setConfirming] = useState(false)
   const [resetDone, setResetDone] = useState(false)
+  const serverMode = useServerMode()
+  const isServer = serverMode === 'server'
 
   const doReset = async () => {
     await resetAllProgress()
@@ -37,24 +40,29 @@ export default function About() {
         <h2 className="mt-5 font-serif text-xl font-bold text-ink">Free and open</h2>
         <p className="mt-2 leading-relaxed text-ink-soft">
           Historia&rsquo;s source code is released under the MIT License — free to use, study, change,
-          and share. There are no accounts, no ads, and no servers: your progress lives on your
-          own device. The lesson text is written originally for this project. Images are served
-          from Wikimedia Commons under Creative Commons licenses; each image names its source,
+          and share. There are no ads and no tracking.{' '}
+          {isServer
+            ? 'On this instance you can create an account and sync your progress between devices — through this server, not someone else\u2019s.'
+            : 'This demo has no accounts: your progress lives on your own device. Run your own instance and you can create an account there — progress then syncs between your devices through your server, not someone else\u2019s.'}{' '}
+          The lesson text is written originally for this project. Images are served from
+          Wikimedia Commons under Creative Commons licenses; each image names its source,
           and the Commons file page states its exact license.
         </p>
         <h2 className="mt-5 font-serif text-xl font-bold text-ink">Adding a civilization</h2>
         <p className="mt-2 leading-relaxed text-ink-soft">
-          Each civilization is a data pack — one JSON file with eras, lessons, and questions.
-          Adding a new empire is a content job, not a code job: write the pack, drop it in, and
-          the path appears.
+          Each civilization is a content pack — a folder with a pack.json (eras, lessons, and
+          questions), its art, and a little metadata. Adding a new empire is a content job, not a
+          code job: write the pack, check it with the validator, and open a pull request — or drop
+          it into your own server&rsquo;s packs folder and the path appears.
         </p>
       </div>
 
       <div className="card mt-4 px-5 py-6">
         <h2 className="font-serif text-xl font-bold text-ink">Your progress</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-          Progress is stored on this device only. Resetting clears all lesson completions and
-          review history.
+          {isServer
+            ? 'Progress is stored on this device and, when you\u2019re signed in, synced to your account on this server. Resetting clears all lesson completions and review history here — and on the server, on your next sync.'
+            : 'Progress is stored on this device only. Resetting clears all lesson completions and review history.'}
         </p>
         {resetDone ? (
           <p className="mt-3 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium">Progress cleared.</p>
@@ -72,7 +80,7 @@ export default function About() {
             Reset all progress
           </button>
         )}
-        <p className="mt-4 text-xs text-ink-faint">Historia v0.1.0 — first public scaffold.</p>
+        <p className="mt-4 text-xs text-ink-faint">Historia v0.2.0 — paths, guides, and your own server.</p>
       </div>
     </div>
   )
