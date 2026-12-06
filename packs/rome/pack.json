@@ -458,9 +458,417 @@
     {
       "endYear": -133,
       "id": "rome-2",
-      "lessons": [],
+      "lessons": [
+        {
+          "concepts": [
+            {
+              "answer": "264 BCE",
+              "id": "rome-first-punic-264",
+              "prompt": "In what year did the First Punic War begin?"
+            },
+            {
+              "answer": "Sicily",
+              "id": "rome-sicily-province",
+              "prompt": "What was Rome's first province?"
+            }
+          ],
+          "id": "rome-2-1",
+          "steps": [
+            {
+              "body": "In 264 BCE, Rome went to war with Carthage — and the war was over Sicily, the large island just south of Italy. It began when Rome sent an army to help the Sicilian city of Messana, and found itself at war with Carthage. Carthage was the greatest sea power of the western Mediterranean: a rich trading city on the coast of North Africa, in what is now Tunisia, with a fleet that ruled the seas. Rome's armies were strong on land, but Rome had almost no warships at all — and this war would be fought on the water.",
+              "id": "rome-2-1-r1",
+              "kind": "reading",
+              "title": "A War Over Sicily"
+            },
+            {
+              "conceptId": "rome-first-punic-264",
+              "correctIndex": 0,
+              "explanation": "264 BCE, when Rome sent an army to Sicily to help the city of Messana — and found itself at war with Carthage.",
+              "id": "rome-2-1-q1",
+              "kind": "multiple-choice",
+              "options": [
+                "264 BCE",
+                "218 BCE",
+                "146 BCE",
+                "509 BCE"
+              ],
+              "question": "In what year did the First Punic War begin?"
+            },
+            {
+              "answer": true,
+              "explanation": "True. Carthage grew rich on sea trade, and its fleet ruled the western Mediterranean — which is why Rome, with almost no ships, faced such a problem.",
+              "id": "rome-2-1-q2",
+              "kind": "true-false",
+              "statement": "Carthage was a great sea power based on the coast of North Africa."
+            },
+            {
+              "body": "Rome answered the problem the Roman way: it built a fleet. In 261 BCE Roman shipwrights took apart a wrecked Carthaginian warship — a quinquereme, a great five-banked galley — and copied it, building more than a hundred warships. By 260 BCE the new fleet was at sea. But Roman sailors were no match for Carthaginian ones, so the Romans invented the corvus, a boarding bridge with a heavy spike at its end. Dropped onto an enemy deck, it pinned the two ships together, and Roman soldiers could fight on deck as if they were on land. The new fleet won battle after battle, and in 241 BCE Rome won the last great sea battle of the war, off the Aegates Islands near Sicily. Carthage gave up Sicily and paid Rome a large sum of money. Sicily became Rome's first province — the first land Rome ruled outside Italy.",
+              "id": "rome-2-1-r2",
+              "kind": "reading",
+              "title": "The Corvus"
+            },
+            {
+              "events": [
+                {
+                  "label": "Rome begins building a fleet by copying a wrecked Carthaginian warship",
+                  "year": "261 BCE"
+                },
+                {
+                  "label": "Rome's new fleet, with the corvus, wins its first sea battles",
+                  "year": "260 BCE"
+                },
+                {
+                  "label": "Rome wins the last sea battle of the war, off the Aegates Islands",
+                  "year": "241 BCE"
+                },
+                {
+                  "label": "Sicily becomes Rome's first province",
+                  "year": "241 BCE"
+                }
+              ],
+              "explanation": "Rome built its fleet by copying a captured warship, won with the corvus, and finished the war at the Aegates Islands in 241 BCE — and Sicily, given up by Carthage, became Rome's first province.",
+              "id": "rome-2-1-q3",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
+            },
+            {
+              "conceptId": "rome-sicily-province",
+              "correctIndex": 0,
+              "explanation": "Sicily — won from Carthage in 241 BCE, the first land Rome ruled outside Italy.",
+              "id": "rome-2-1-q4",
+              "kind": "multiple-choice",
+              "options": [
+                "Sicily",
+                "Spain",
+                "Greece",
+                "North Africa"
+              ],
+              "question": "What was Rome's first province?"
+            },
+            {
+              "alternatives": [
+                "the corvus"
+              ],
+              "answer": "corvus",
+              "explanation": "The corvus — the boarding bridge that let Roman soldiers fight at sea as if they were on land.",
+              "id": "rome-2-1-q5",
+              "kind": "fill-blank",
+              "question": "The boarding bridge with a heavy spike that pinned enemy ships together was called the ___."
+            }
+          ],
+          "summary": "Rome builds a navy, invents the corvus, and wins Sicily.",
+          "title": "Rome's First War at Sea"
+        },
+        {
+          "concepts": [
+            {
+              "answer": "218 BCE",
+              "id": "rome-hannibal-218",
+              "prompt": "In what year did Hannibal cross the Alps?"
+            },
+            {
+              "answer": "202 BCE",
+              "id": "rome-zama-202",
+              "prompt": "In what year was Hannibal finally defeated at Zama?"
+            }
+          ],
+          "id": "rome-2-2",
+          "steps": [
+            {
+              "body": "Carthage did not stay beaten. In Spain, a Carthaginian general named Hamilcar Barca built a new empire of silver mines and soldiers — and he raised his sons to hate Rome. His son Hannibal took command, and in 219 BCE he attacked Saguntum, a city in Spain that was allied to Rome. Rome demanded he be handed over; Carthage refused. In 218 BCE, Rome declared war — the Second Punic War. Hannibal did not wait for Rome to come to him. He marched his army over land, through southern Gaul and across the Alps, the high snowy mountains, with war elephants. Most of the elephants died on the crossing, but in 218 BCE Hannibal's army came down into Italy.",
+              "id": "rome-2-2-r1",
+              "kind": "reading",
+              "title": "A General With a Grudge"
+            },
+            {
+              "conceptId": "rome-hannibal-218",
+              "correctIndex": 0,
+              "explanation": "218 BCE — the same year Rome declared the Second Punic War.",
+              "id": "rome-2-2-q1",
+              "kind": "multiple-choice",
+              "options": [
+                "218 BCE",
+                "264 BCE",
+                "146 BCE",
+                "133 BCE"
+              ],
+              "question": "In what year did Hannibal cross the Alps?"
+            },
+            {
+              "answer": true,
+              "explanation": "True — though most of the elephants died in the snow, and only a few survived the crossing.",
+              "id": "rome-2-2-q2",
+              "kind": "true-false",
+              "statement": "Hannibal brought war elephants with him across the Alps."
+            },
+            {
+              "body": "For fifteen years Hannibal rampaged through Italy, winning battle after battle. His greatest victory came at Cannae in 216 BCE: he let the Roman army push into the middle of his line, then closed around it from both sides — tens of thousands of Roman soldiers were killed in a single day, the worst defeat in Rome's history. But Rome refused to surrender. A general named Fabius Maximus shadowed Hannibal and refused open battle, earning the nickname 'the Delayer'. And a young Roman general, Scipio — later called Africanus — carried the war to Carthage itself. Scipio landed in North Africa in 204 BCE, and in 202 BCE, at Zama, he defeated Hannibal. The war ended in 201 BCE: Carthage lost Spain and its navy, and paid Rome a huge sum of money.",
+              "id": "rome-2-2-r2",
+              "kind": "reading",
+              "title": "Cannae and Zama"
+            },
+            {
+              "events": [
+                {
+                  "label": "Hannibal crosses the Alps into Italy",
+                  "year": "218 BCE"
+                },
+                {
+                  "label": "Rome's army is destroyed at Cannae",
+                  "year": "216 BCE"
+                },
+                {
+                  "label": "Scipio lands in North Africa",
+                  "year": "204 BCE"
+                },
+                {
+                  "label": "Scipio defeats Hannibal at Zama",
+                  "year": "202 BCE"
+                }
+              ],
+              "explanation": "Hannibal invaded Italy in 218 BCE and won his greatest victory at Cannae in 216 BCE — but Scipio took the war to Africa in 204 BCE and finished it at Zama in 202 BCE.",
+              "id": "rome-2-2-q3",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
+            },
+            {
+              "explanation": "Hannibal invaded Italy, Fabius wore him down by refusing battle, and Scipio beat him at Zama — after Cannae, Rome's worst defeat.",
+              "id": "rome-2-2-q4",
+              "kind": "matching",
+              "pairs": [
+                {
+                  "left": "Hannibal",
+                  "right": "Carthaginian general who crossed the Alps"
+                },
+                {
+                  "left": "Fabius Maximus",
+                  "right": "Roman general who refused open battle"
+                },
+                {
+                  "left": "Scipio",
+                  "right": "Roman general who won at Zama"
+                },
+                {
+                  "left": "Cannae",
+                  "right": "Rome's worst defeat, in 216 BCE"
+                }
+              ],
+              "question": "Match each person or battle to its description."
+            },
+            {
+              "conceptId": "rome-zama-202",
+              "correctIndex": 0,
+              "explanation": "Scipio — later called Africanus, conqueror of Africa — defeated Hannibal at Zama in 202 BCE.",
+              "id": "rome-2-2-q5",
+              "kind": "multiple-choice",
+              "options": [
+                "Scipio",
+                "Fabius Maximus",
+                "Hannibal",
+                "Cato the Elder"
+              ],
+              "question": "Who defeated Hannibal at the Battle of Zama?"
+            }
+          ],
+          "summary": "Elephants over the Alps, disaster at Cannae, and Scipio's revenge at Zama.",
+          "title": "Hannibal Crosses the Alps"
+        },
+        {
+          "concepts": [
+            {
+              "answer": "146 BCE",
+              "id": "rome-carthage-146",
+              "prompt": "In what year was Carthage destroyed?"
+            },
+            {
+              "answer": "146 BCE",
+              "id": "rome-corinth-146",
+              "prompt": "In what year did Rome destroy Corinth?"
+            }
+          ],
+          "id": "rome-2-3",
+          "steps": [
+            {
+              "body": "After Zama, Carthage was beaten but not gone — and some Romans could not forgive it. Cato the Elder, a stern senator, ended every speech he gave with the same words, in Latin: Carthago delenda est — 'Carthage must be destroyed.' In 149 BCE Rome found its excuse and declared war a third time. The Third Punic War lasted three years, and in 146 BCE a Roman army under Scipio Aemilianus, the adopted grandson of the Scipio who won at Zama, besieged Carthage, burned the city to the ground, and sold its people into slavery. Carthage's land became the Roman province of Africa.",
+              "id": "rome-2-3-r1",
+              "kind": "reading",
+              "title": "Cato's Warning"
+            },
+            {
+              "conceptId": "rome-carthage-146",
+              "correctIndex": 0,
+              "explanation": "146 BCE — after a three-year siege, Scipio Aemilianus burned the city to the ground.",
+              "id": "rome-2-3-q1",
+              "kind": "multiple-choice",
+              "options": [
+                "146 BCE",
+                "202 BCE",
+                "241 BCE",
+                "133 BCE"
+              ],
+              "question": "In what year was Carthage destroyed?"
+            },
+            {
+              "alternatives": [
+                "destroyed."
+              ],
+              "answer": "destroyed",
+              "explanation": "Carthago delenda est — 'Carthage must be destroyed.' Cato ended every speech with it, whatever the speech was about.",
+              "id": "rome-2-3-q2",
+              "kind": "fill-blank",
+              "question": "Cato the Elder ended every speech with the Latin words 'Carthage must be ___.'"
+            },
+            {
+              "body": "The same year, 146 BCE, Rome destroyed another great city: Corinth, in Greece. Greece had been drawn into Rome's wars years earlier, when Philip V of Macedon, the king of the northern Greek kingdom, allied himself with Hannibal in 215 BCE. Rome defeated Philip at Cynoscephalae in 197 BCE, and in 196 BCE the Roman general Flamininus stood before a crowd at the Isthmian Games and proclaimed the Greeks free. But freedom under Rome's shadow did not last. Rome defeated Philip's son Perseus at Pydna in 168 BCE and divided Macedonia into four republics. When the Greek cities rose against Rome, the Romans sacked Corinth in 146 BCE and made Greece the province of Achaea.",
+              "id": "rome-2-3-r2",
+              "kind": "reading",
+              "title": "Greece Falls Too"
+            },
+            {
+              "events": [
+                {
+                  "label": "Philip V of Macedon allies himself with Hannibal",
+                  "year": "215 BCE"
+                },
+                {
+                  "label": "Rome defeats Philip at Cynoscephalae",
+                  "year": "197 BCE"
+                },
+                {
+                  "label": "Rome defeats Perseus at Pydna",
+                  "year": "168 BCE"
+                },
+                {
+                  "label": "Rome destroys Corinth",
+                  "year": "146 BCE"
+                }
+              ],
+              "explanation": "Macedon sided with Hannibal in 215 BCE, Rome beat Philip in 197 BCE and his son Perseus in 168 BCE, and the story ended with Corinth destroyed in 146 BCE.",
+              "id": "rome-2-3-q3",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
+            },
+            {
+              "correctRegion": "On the coast of North Africa, in modern Tunisia",
+              "explanation": "Carthage stood on the coast of North Africa, in what is now Tunisia — across the sea from Sicily.",
+              "id": "rome-2-3-q4",
+              "kind": "map",
+              "mapHint": "Think of the sea power from the First Punic War — across the sea from Sicily.",
+              "question": "Where was Carthage?",
+              "regions": [
+                "On the coast of North Africa, in modern Tunisia",
+                "On the island of Sicily",
+                "On the Tiber River in Latium",
+                "On the coast of Spain"
+              ]
+            }
+          ],
+          "summary": "Cato's warning, the burning of Carthage, and the fall of Corinth.",
+          "title": "Carthage Must Be Destroyed"
+        },
+        {
+          "concepts": [
+            {
+              "answer": "Pergamum",
+              "id": "rome-pergamum-133",
+              "prompt": "Which kingdom did Rome inherit by will in 133 BCE?"
+            },
+            {
+              "answer": "Tribune",
+              "id": "rome-gracchus-133",
+              "prompt": "What office did Tiberius Gracchus hold in 133 BCE?"
+            }
+          ],
+          "id": "rome-2-4",
+          "steps": [
+            {
+              "body": "By 133 BCE, Rome ruled the whole Mediterranean world. Its provinces — lands ruled by Roman governors — now included Sicily, Sardinia and Corsica, Spain, Macedonia, Africa, and a new one in the east: Asia. The kingdom of Pergamum, in what is now Turkey, had been left to Rome in the will of its last king, Attalus III, who died in 133 BCE. Wealth poured into Rome from every shore: taxes, tribute, and plunder made generals rich, and the city filled with marble, slaves, and luxury.",
+              "id": "rome-2-4-r1",
+              "kind": "reading",
+              "title": "An Empire of Provinces"
+            },
+            {
+              "conceptId": "rome-pergamum-133",
+              "correctIndex": 0,
+              "explanation": "Pergamum — its last king, Attalus III, left his kingdom to Rome when he died in 133 BCE.",
+              "id": "rome-2-4-q1",
+              "kind": "multiple-choice",
+              "options": [
+                "Pergamum",
+                "Macedonia",
+                "Egypt",
+                "Spain"
+              ],
+              "question": "Which kingdom was left to Rome by the will of its king in 133 BCE?"
+            },
+            {
+              "answer": true,
+              "explanation": "True — Sicily, Spain, Macedonia, Africa, and Asia were all Roman provinces by then.",
+              "id": "rome-2-4-q2",
+              "kind": "true-false",
+              "statement": "By 133 BCE, Rome ruled lands all around the Mediterranean Sea."
+            },
+            {
+              "body": "But victory had a price, and the price was paid at home. Roman soldiers had spent years away fighting abroad, and many came home to find their small farms ruined. Rich men bought up the land and worked it with enslaved people on great estates called latifundia, and there was little work left for poor citizens. In 133 BCE, a tribune named Tiberius Gracchus proposed a law to give public land to the poor. The senators who owned that land were furious — and when Gracchus stood for a second year as tribune, a mob of senators beat him to death. It was the first time Roman politics had ended in murder, and the Republic's troubles were only beginning.",
+              "id": "rome-2-4-r2",
+              "kind": "reading",
+              "title": "Trouble at Home"
+            },
+            {
+              "explanation": "The Gracchus story ties the era together: Attalus left Pergamum to Rome, the tribune Gracchus tried to share the land, and the latifundia were the estates at the heart of the fight.",
+              "id": "rome-2-4-q3",
+              "kind": "matching",
+              "pairs": [
+                {
+                  "left": "Latifundia",
+                  "right": "Great estates worked by enslaved people"
+                },
+                {
+                  "left": "Tribune",
+                  "right": "The office Tiberius Gracchus held"
+                },
+                {
+                  "left": "Attalus III",
+                  "right": "The king who left Pergamum to Rome"
+                },
+                {
+                  "left": "Tiberius Gracchus",
+                  "right": "Proposed giving public land to the poor"
+                }
+              ],
+              "question": "Match each person or term to its description."
+            },
+            {
+              "conceptId": "rome-gracchus-133",
+              "correctIndex": 0,
+              "explanation": "Tribune — the office that protected ordinary citizens, which is why Gracchus could propose his law from it.",
+              "id": "rome-2-4-q4",
+              "kind": "multiple-choice",
+              "options": [
+                "Tribune",
+                "Consul",
+                "King",
+                "Emperor"
+              ],
+              "question": "What office did Tiberius Gracchus hold when he proposed his land law?"
+            },
+            {
+              "alternatives": [
+                "the latifundia"
+              ],
+              "answer": "latifundia",
+              "explanation": "Latifundia — the great estates that swallowed up the small farms of returning soldiers.",
+              "id": "rome-2-4-q5",
+              "kind": "fill-blank",
+              "question": "Great estates worked by enslaved people were called ___."
+            }
+          ],
+          "summary": "An empire of provinces — and the murder that cracked the Republic.",
+          "title": "The Price of Victory"
+        }
+      ],
       "startYear": -264,
-      "summary": "Rome destroys Carthage, conquers Greece, and becomes a Mediterranean empire. (Lessons coming in a future content pack.)",
+      "summary": "Rome destroys Carthage, conquers Greece, and becomes a Mediterranean empire.",
       "title": "Punic Wars & the Mediterranean"
     },
     {

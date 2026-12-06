@@ -151,11 +151,11 @@ describe('journeySpan', () => {
 describe('pathProgress', () => {
   it('counts done and total lessons', () => {
     const rome = getCivilization('rome')!
-    expect(pathProgress(rome, new Set())).toEqual({ done: 0, total: 4 })
-    expect(pathProgress(rome, new Set(['rome-1-1', 'rome-1-3']))).toEqual({ done: 2, total: 4 })
+    expect(pathProgress(rome, new Set())).toEqual({ done: 0, total: 8 })
+    expect(pathProgress(rome, new Set(['rome-1-1', 'rome-1-3']))).toEqual({ done: 2, total: 8 })
     expect(pathProgress(rome, new Set(['rome-1-1', 'rome-1-2', 'rome-1-3', 'rome-1-4']))).toEqual({
       done: 4,
-      total: 4,
+      total: 8,
     })
   })
 })

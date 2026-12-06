@@ -42,7 +42,7 @@ describe('packs', () => {
     assert.equal(rome.heroImageUrl, '/packs/rome/images/hero.webp')
     assert.equal(rome.mascotImageUrl, '/packs/rome/images/mascot.webp')
     assert.equal(rome.mascotName, 'Augustus')
-    assert.equal(rome.lessons, 4)
+    assert.equal(rome.lessons, 8)
     assert.deepEqual(body.loadErrors, [])
     db.close()
   })
