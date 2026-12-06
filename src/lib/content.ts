@@ -82,3 +82,21 @@ export function heroImageUrl(civ: Civilization): string {
   const rel = civ.heroImage ?? `images/civilizations/${civ.id}.webp`
   return `${import.meta.env.BASE_URL}${rel}`
 }
+
+/** URL of a civilization's mascot art, resolved against the app base. */
+export function mascotImageUrl(civ: Civilization): string {
+  return `${import.meta.env.BASE_URL}${civ.mascot.image}`
+}
+
+/** Deterministically pick one line from a list, rotating by `seed`. */
+export function pickLine(lines: readonly string[], seed: number): string {
+  if (lines.length === 0) return ''
+  return lines[Math.abs(seed) % lines.length]
+}
+
+/** A stable numeric seed from a string (e.g. a lesson id), for line rotation. */
+export function seedFromString(value: string): number {
+  let seed = 0
+  for (const ch of value) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0
+  return seed
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Mascot from '../components/Mascot'
 import { CIVILIZATIONS, heroImageUrl, lessonCount } from '../lib/content'
 import { getDueConcepts } from '../lib/db'
 import { useCompletions } from '../lib/useProgress'
@@ -70,11 +71,16 @@ export default function Home() {
                 />
               </div>
               <div className="px-5 py-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-serif text-2xl font-bold text-ink">{civ.name}</h3>
-                  <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-ink-faint">{civ.spanLabel}</span>
+                <div className="flex items-start gap-3">
+                  <Mascot civ={civ} size="small" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-serif text-2xl font-bold text-ink">{civ.name}</h3>
+                      <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-ink-faint">{civ.spanLabel}</span>
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">{civ.tagline}</p>
+                  </div>
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{civ.tagline}</p>
                 <div className="mt-3">
                   <div className="h-2 w-full overflow-hidden rounded-full bg-parchment-deep">
                     <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: civ.color }} />

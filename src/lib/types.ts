@@ -210,6 +210,26 @@ export const conceptSchema = z.object({
 export type Concept = z.infer<typeof conceptSchema>
 
 // ---------------------------------------------------------------------------
+// Mascots — one famous ruler per civilization, the learner's guide.
+// ---------------------------------------------------------------------------
+
+export const mascotSchema = z.object({
+  /** The ruler's name, e.g. "Augustus". */
+  name: z.string().min(1),
+  /** Short title, e.g. "First Emperor of Rome". */
+  title: z.string().min(1),
+  /** Relative path (under public/) to the mascot art, e.g. "images/mascots/augustus.webp". */
+  image: z.string().min(1),
+  /** The greeting shown on the civilization intro screen. */
+  greeting: z.string().min(1),
+  /** Short lines shown on correct answers, rotated. */
+  encouragement: z.array(z.string().min(1)).min(2),
+  /** Short lines for lesson completion, rotated. */
+  celebrate: z.array(z.string().min(1)).min(1),
+})
+export type Mascot = z.infer<typeof mascotSchema>
+
+// ---------------------------------------------------------------------------
 // Lessons, eras, civilizations
 // ---------------------------------------------------------------------------
 
@@ -244,6 +264,8 @@ export const civilizationSchema = z.object({
   intro: z.string().min(1),
   /** Relative path (under public/) to the civilization's hero art, e.g. "images/civilizations/rome.webp". */
   heroImage: z.string().min(1).optional(),
+  /** The civilization's mascot — a famous ruler who guides the learner. */
+  mascot: mascotSchema,
   /** Hex accent color used on the civilization's cards and path, e.g. "#a44a24". */
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'color must be a #rrggbb hex value'),
   /** A short label for the civilization's span, e.g. "753 BCE – 476 CE". */

@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { CIVILIZATIONS, allLessons, getCivilization, heroImageUrl } from './content'
+import { CIVILIZATIONS, allLessons, getCivilization, heroImageUrl, mascotImageUrl, pickLine, seedFromString } from './content'
 import { QUESTION_KINDS } from './types'
 
 describe('civilization packs', () => {
@@ -162,5 +162,58 @@ describe('intros and hero art', () => {
       expect(existsSync(file)).toBe(true)
       expect(heroImageUrl(civ)).toContain(rel)
     }
+  })
+})
+
+describe('mascots', () => {
+  it('gives every civilization a mascot with a name, title, greeting, and lines', () => {
+    for (const civ of CIVILIZATIONS) {
+      expect(civ.mascot.name.trim().length).toBeGreaterThan(0)
+      expect(civ.mascot.title.trim().length).toBeGreaterThan(0)
+      expect(civ.mascot.greeting.trim().length).toBeGreaterThan(0)
+      expect(civ.mascot.encouragement.length).toBeGreaterThanOrEqual(2)
+      expect(civ.mascot.celebrate.length).toBeGreaterThanOrEqual(1)
+      for (const line of [...civ.mascot.encouragement, ...civ.mascot.celebrate]) {
+        expect(line.trim().length).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('gives every mascot distinct art that exists on disk', () => {
+    const images = new Set<string>()
+    for (const civ of CIVILIZATIONS) {
+      expect(civ.mascot.image).toMatch(/^images\/mascots\/[a-z]+\.webp$/)
+      const file = fileURLToPath(new URL(`../../public/${civ.mascot.image}`, import.meta.url))
+      expect(existsSync(file)).toBe(true)
+      expect(mascotImageUrl(civ)).toContain(civ.mascot.image)
+      images.add(civ.mascot.image)
+    }
+    expect(images.size).toBe(CIVILIZATIONS.length)
+  })
+
+  it('names the expected ruler for each civilization', () => {
+    const names: Record<string, string> = {
+      rome: 'Augustus',
+      egypt: 'Cleopatra',
+      byzantium: 'Justinian',
+      han: 'Emperor Wu',
+      persia: 'Cyrus the Great',
+      greece: 'Alexander the Great',
+    }
+    for (const civ of CIVILIZATIONS) {
+      expect(civ.mascot.name).toBe(names[civ.id])
+    }
+  })
+
+  it('rotates lines deterministically', () => {
+    const lines = ['a', 'b', 'c']
+    expect(pickLine(lines, 0)).toBe('a')
+    expect(pickLine(lines, 1)).toBe('b')
+    expect(pickLine(lines, 3)).toBe('a')
+    expect(pickLine(lines, 4)).toBe('b')
+    expect(pickLine(lines, -1)).toBe('b')
+    expect(pickLine([], 0)).toBe('')
+    expect(seedFromString('rome-1-1')).toBe(seedFromString('rome-1-1'))
+    expect(seedFromString('rome-1-1')).not.toBe(seedFromString('rome-1-2'))
   })
 })

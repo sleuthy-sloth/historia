@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import Mascot from '../components/Mascot'
 import { getCivilization, lessonCount } from '../lib/content'
 import { formatSpan } from '../lib/types'
 import { useCompletions } from '../lib/useProgress'
@@ -33,12 +34,15 @@ export default function CivilizationPath() {
       <Link to={`/civ/${civ.id}`} className="text-sm font-medium text-ink-soft hover:text-rust">
         ← {civ.name} intro
       </Link>
-      <header className="mt-2">
-        <h1 className="font-serif text-4xl font-bold text-ink">{civ.name}</h1>
-        <p className="text-sm font-semibold uppercase tracking-wide text-ink-faint">{civ.spanLabel}</p>
-        <p className="mt-2 text-sm font-medium text-ink-soft">
-          {done} of {total} lessons complete
-        </p>
+      <header className="mt-2 flex items-center gap-3">
+        <Mascot civ={civ} size="small" />
+        <div>
+          <h1 className="font-serif text-4xl font-bold text-ink">{civ.name}</h1>
+          <p className="text-sm font-semibold uppercase tracking-wide text-ink-faint">{civ.spanLabel}</p>
+          <p className="mt-2 text-sm font-medium text-ink-soft">
+            {done} of {total} lessons complete
+          </p>
+        </div>
       </header>
 
       <div className="mt-8">

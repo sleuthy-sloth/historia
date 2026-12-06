@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import Mascot from '../components/Mascot'
 import { getCivilization, heroImageUrl, lessonCount } from '../lib/content'
 import { formatSpan } from '../lib/types'
 import { useCompletions } from '../lib/useProgress'
@@ -45,7 +46,7 @@ export default function CivilizationIntro() {
       <header className="mt-5">
         <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">{civ.spanLabel}</p>
         <h1 className="mt-1 font-serif text-5xl font-bold leading-none text-ink">{civ.name}</h1>
-        <p className="mt-3 font-serif text-2xl italic leading-snug text-rust">{civ.tagline}</p>
+        <Mascot civ={civ} size="large" speech={civ.mascot.greeting} className="mt-4" />
         <p className="mt-3 leading-relaxed text-ink-soft">{civ.intro}</p>
       </header>
 

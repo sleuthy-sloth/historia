@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import Mascot from '../components/Mascot'
 import QuestionStepView from '../components/Questions'
-import { getLesson, heroImageUrl, nextLessonOnPath } from '../lib/content'
+import { getLesson, heroImageUrl, nextLessonOnPath, pickLine, seedFromString } from '../lib/content'
 import { recordLessonCompletion, seedConceptsForLesson } from '../lib/db'
 import { checkAnswer, gradeLesson, scorePercent, type Answer } from '../lib/engine'
 import { formatSpan, type QuestionStep, type Step } from '../lib/types'
@@ -87,6 +88,7 @@ export default function LessonPlayer() {
   // -- Lesson complete: a proper celebration, not a score screen. ----------
   if (finished) {
     const pct = scorePercent(result)
+    const celebrateLine = pickLine(found.civ.mascot.celebrate, seedFromString(lesson.id))
     return (
       <div>
         <div className="overflow-hidden rounded-2xl shadow-card">
@@ -102,6 +104,7 @@ export default function LessonPlayer() {
           </p>
           <h1 className="mt-3 font-serif text-3xl font-bold text-ink">Lesson complete</h1>
           <p className="mt-1 text-lg text-ink-soft">{lesson.title}</p>
+          <Mascot civ={found.civ} size="large" speech={celebrateLine} className="mx-auto mt-5 max-w-md text-left" />
           <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2">
             <div className="rounded-xl bg-parchment-deep px-2 py-3">
               <p className="font-serif text-xl font-bold text-rust">
@@ -177,8 +180,8 @@ export default function LessonPlayer() {
             {found.era.title} · {formatSpan(found.era.startYear, found.era.endYear)}
           </p>
           <h1 className="mt-2 font-serif text-3xl font-bold text-ink">{lesson.title}</h1>
-          <p className="mt-2 leading-relaxed text-ink-soft">{lesson.summary}</p>
-          <p className="mt-2 text-sm text-ink-faint">
+          <Mascot civ={found.civ} size="small" speech={lesson.summary} className="mt-4 text-left" />
+          <p className="mt-4 text-sm text-ink-faint">
             {steps.length} steps · {questions.length} questions · {lesson.concepts.length} ideas to remember
           </p>
           <button type="button" className="btn-primary mt-5 w-full py-4 text-lg" onClick={() => setStarted(true)}>
@@ -262,6 +265,12 @@ export default function LessonPlayer() {
             <div className={`mt-5 rounded-xl px-4 py-3 ${lastCorrect ? 'bg-green-100' : 'bg-red-100'}`}>
               <p className="check-pop font-bold">{lastCorrect ? '✓ Correct' : '✗ Not quite'}</p>
               <p className="mt-1 text-sm leading-relaxed">{step.explanation}</p>
+              {lastCorrect && (
+                <p className="mt-3 flex items-center gap-2 text-sm italic leading-snug text-ink-soft">
+                  <Mascot civ={found.civ} size="tiny" />
+                  {pickLine(found.civ.mascot.encouragement, result.correct)}
+                </p>
+              )}
               <button type="button" className="btn-primary mt-3 w-full" onClick={goNext}>
                 {stepIndex + 1 < steps.length ? 'Continue →' : 'See your results'}
               </button>
