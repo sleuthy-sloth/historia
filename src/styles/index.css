@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #f6f0e1;
+  color: #2a2318;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Parchment card */
+.card {
+  @apply rounded-2xl border border-parchment-line bg-parchment-card shadow-card;
+}
+
+/* Primary action button */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl bg-rust px-5 py-3 font-semibold text-white transition-colors hover:bg-rust-dark disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-xl border border-parchment-line bg-parchment-card px-4 py-2 font-medium text-ink-soft transition-colors hover:bg-parchment-deep;
+}
+
+/* Answer option button */
+.option {
+  @apply block w-full rounded-xl border border-parchment-line bg-parchment-card px-4 py-3 text-left transition-colors hover:border-gold;
+}
+
+.option-selected {
+  @apply border-rust bg-gold-pale;
+}
+
+.option-correct {
+  @apply border-leaf bg-green-100;
+}
+
+.option-wrong {
+  @apply border-rust bg-red-100;
+}

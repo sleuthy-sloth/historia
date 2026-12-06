@@ -1,0 +1,107 @@
+import { Link, useParams } from 'react-router-dom'
+import { getCivilization, lessonCount } from '../lib/content'
+import { formatSpan } from '../lib/types'
+import { useCompletions } from '../lib/useProgress'
+
+export default function CivilizationPath() {
+  const { civId } = useParams()
+  const civ = civId ? getCivilization(civId) : undefined
+  const { completions } = useCompletions()
+
+  if (!civ) {
+    return (
+      <div>
+        <p className="text-lg text-ink-soft">That civilization doesn&rsquo;t exist yet.</p>
+        <Link to="/" className="btn-ghost mt-4">
+          ← Back home
+        </Link>
+      </div>
+    )
+  }
+
+  // Flatten the path in order and find the first incomplete lesson ("current").
+  const pathLessons = civ.eras.flatMap((era) => era.lessons.map((lesson) => ({ era, lesson })))
+  const firstIncompleteIndex = pathLessons.findIndex(({ lesson }) => !completions.has(lesson.id))
+  const total = lessonCount(civ)
+  const done = pathLessons.filter(({ lesson }) => completions.has(lesson.id)).length
+
+  // Node offset for the winding-path feel: left / center / right.
+  const offsets = ['justify-start pl-2', 'justify-center', 'justify-end pr-2']
+
+  return (
+    <div>
+      <Link to="/" className="text-sm font-medium text-ink-soft hover:text-rust">
+        ← All civilizations
+      </Link>
+      <header className="mt-2">
+        <div className="h-2 w-24 rounded-full" style={{ backgroundColor: civ.color }} />
+        <h1 className="mt-3 font-serif text-4xl font-bold text-ink">{civ.name}</h1>
+        <p className="text-sm font-semibold uppercase tracking-wide text-ink-faint">{civ.spanLabel}</p>
+        <p className="mt-2 leading-relaxed text-ink-soft">{civ.intro}</p>
+        <p className="mt-2 text-sm font-medium text-ink-soft">
+          {done} of {total} lessons complete
+        </p>
+      </header>
+
+      <div className="mt-8">
+        {civ.eras.map((era) => (
+          <section key={era.id} className="mb-10">
+            <div className="card mb-4 px-5 py-4">
+              <h2 className="font-serif text-2xl font-bold text-ink">{era.title}</h2>
+              <p className="text-sm font-semibold text-rust">{formatSpan(era.startYear, era.endYear)}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-soft">{era.summary}</p>
+            </div>
+
+            {era.lessons.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-parchment-line px-4 py-3 text-sm text-ink-faint">
+                Lessons for this era are being written — check back in a future content pack.
+              </p>
+            ) : (
+              <ol className="flex flex-col gap-3">
+                {era.lessons.map((lesson) => {
+                  const globalIndex = pathLessons.findIndex((p) => p.lesson.id === lesson.id)
+                  const completed = completions.has(lesson.id)
+                  const isCurrent = globalIndex === firstIncompleteIndex
+                  const locked = !completed && !isCurrent && firstIncompleteIndex !== -1
+                  const offset = offsets[globalIndex % offsets.length]
+                  return (
+                    <li key={lesson.id} className={`flex ${offset}`}>
+                      <Link
+                        to={locked ? '#' : `/lesson/${civ.id}/${lesson.id}`}
+                        onClick={(e) => {
+                          if (locked) e.preventDefault()
+                        }}
+                        aria-disabled={locked}
+                        className={`flex w-full max-w-sm items-center gap-4 rounded-2xl border px-4 py-3 shadow-card transition-colors ${
+                          completed
+                            ? 'border-leaf/40 bg-green-50'
+                            : isCurrent
+                              ? 'border-rust bg-parchment-card hover:border-rust-dark'
+                              : 'border-parchment-line bg-parchment-card opacity-60'
+                        }`}
+                      >
+                        <span
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold text-white"
+                          style={{ backgroundColor: completed ? '#4f6b3a' : isCurrent ? civ.color : '#8b7f68' }}
+                        >
+                          {completed ? '✓' : locked ? '🔒' : globalIndex + 1}
+                        </span>
+                        <span>
+                          <span className="block font-serif text-lg font-bold leading-tight text-ink">{lesson.title}</span>
+                          <span className="block text-sm text-ink-soft">{lesson.summary}</span>
+                          <span className="mt-0.5 block text-xs text-ink-faint">
+                            {lesson.steps.length} steps · {completed ? 'Completed' : isCurrent ? 'Up next' : 'Locked'}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ol>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  )
+}
