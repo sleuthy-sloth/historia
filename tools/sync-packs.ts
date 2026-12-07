@@ -19,6 +19,14 @@
  * bug even when the server validator is happy. A pack that fails is
  * reported and left alone — the demo keeps the last good copy.
  *
+ * One translation happens on the way: art paths. A pack names its art
+ * relative to itself (`images/hero.webp`, served as
+ * /packs/rome/images/hero.webp), while the bundled copy names the same
+ * art relative to public/ (`images/civilizations/rome.webp`) because the
+ * static demo has no /packs/ route. Without this the demo's heroes and
+ * mascots 404. A copy whose art has no file behind it is reported and
+ * left alone rather than written broken.
+ *
  * A copy that src/lib/content.ts does not import never reaches the demo,
  * so that is an error too. A copy with no pack folder behind it is
  * reported but never deleted: its import has to go as well, and that is a
@@ -37,6 +45,7 @@ import { civilizationSchema } from '../src/lib/types.ts'
 const repoRoot = resolve(import.meta.dirname, '..')
 const packsDir = join(repoRoot, 'packs')
 const copiesDir = join(repoRoot, 'src', 'data', 'civilizations')
+const publicDir = join(repoRoot, 'public')
 const contentSourcePath = join(repoRoot, 'src', 'lib', 'content.ts')
 
 const check = process.argv.includes('--check')
@@ -65,6 +74,51 @@ function render(doc: unknown, current: string | null): string {
 if (targets.length === 0) {
   console.error('No packs found. Pass a pack folder, e.g. npx tsx tools/sync-packs.ts packs/rome')
   process.exit(1)
+}
+
+interface PackDoc {
+  heroImage?: string
+  mascot: { image: string; name: string }
+}
+
+/**
+ * The demo keeps its art in public/ under fixed names, so the pack's own
+ * relative paths ("images/hero.webp") have to be retargeted for the copy.
+ * The mascot file is found by the ruler's name — "Alexander the Great"
+ * resolves to images/mascots/alexander.webp — which is how you read the
+ * folder anyway. A name that matches no file, or more than one, means the
+ * art isn't in public/ yet: that is reported, not guessed at, because a
+ * copy pointing at a file that isn't there only shows up as a broken
+ * image later.
+ */
+function demoArtPaths(
+  doc: PackDoc,
+  id: string,
+): { heroImage?: string; mascotImage?: string; errors?: string[] } {
+  const errors: string[] = []
+
+  const hero = join(publicDir, 'images', 'civilizations', `${id}.webp`)
+  if (!existsSync(hero)) errors.push(`no ${hero.replace(`${repoRoot}/`, '')}: add the civilization's hero art`)
+
+  const mascotDir = join(publicDir, 'images', 'mascots')
+  const words = new Set(doc.mascot.name.toLowerCase().split(/[^a-z]+/).filter(Boolean))
+  const hits = existsSync(mascotDir)
+    ? readdirSync(mascotDir).filter((f) => words.has(f.replace(/\.webp$/, '')))
+    : []
+  if (hits.length !== 1) {
+    errors.push(
+      hits.length === 0
+        ? `no images/mascots/<name>.webp for mascot "${doc.mascot.name}": add its art`
+        : `mascot "${doc.mascot.name}" matches several mascot files (${hits.join(', ')}): add art named for it`,
+    )
+  }
+
+  if (errors.length > 0) return { errors }
+  return {
+    // Only set what the pack set: an absent heroImage falls back to this same path.
+    heroImage: doc.heroImage === undefined ? undefined : `images/civilizations/${id}.webp`,
+    mascotImage: `images/mascots/${hits[0]}`,
+  }
 }
 
 const contentSource = readFileSync(contentSourcePath, 'utf8')
@@ -98,9 +152,23 @@ for (const dir of targets) {
     continue
   }
 
+  const paths = demoArtPaths(source as PackDoc, id)
+  if (paths.errors) {
+    failed += 1
+    console.log(`✗ ${id} — the demo's art doesn't cover this pack, so not copied:`)
+    for (const err of paths.errors) console.log(`    - ${err}`)
+    continue
+  }
+  // Spread keeps every key in the author's place; only the values change.
+  const copy: PackDoc = {
+    ...(source as PackDoc),
+    ...(paths.heroImage === undefined ? {} : { heroImage: paths.heroImage }),
+    mascot: { ...(source as PackDoc).mascot, image: paths.mascotImage! },
+  }
+
   const copyPath = join(copiesDir, `${id}.json`)
   const current = existsSync(copyPath) ? readFileSync(copyPath, 'utf8') : null
-  const next = render(source, current)
+  const next = render(copy, current)
 
   if (current === next) {
     console.log(`✓ ${id} — bundled copy up to date`)
