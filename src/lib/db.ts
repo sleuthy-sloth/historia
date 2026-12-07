@@ -128,6 +128,15 @@ export async function getAllConceptProgress(): Promise<ConceptRow[]> {
   return db.concepts.toArray()
 }
 
+/** When the learner finished a lesson or answered a review: the activity behind the day streak. */
+export async function getActivityTimes(): Promise<number[]> {
+  const [lessons, concepts] = await Promise.all([db.lessons.toArray(), db.concepts.toArray()])
+  return [
+    ...lessons.map((l) => l.completedAt),
+    ...concepts.flatMap((c) => (c.lastReviewedAt === null ? [] : [c.lastReviewedAt])),
+  ]
+}
+
 export async function getDueConcepts(now: number = Date.now()): Promise<ConceptRow[]> {
   return db.concepts.where('nextReviewAt').belowOrEqual(now).toArray()
 }

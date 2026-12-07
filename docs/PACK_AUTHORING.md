@@ -109,7 +109,7 @@ square portrait, ideally WebP.
 | `multiple-choice` | Pick one answer | `question`, `options` (≥2), `correctIndex`, `explanation` |
 | `true-false` | True or false | `statement`, `answer`, `explanation` |
 | `ordering` | Put events in order (given in correct order in the data) | `question`, `events` (≥3, each `label` + `year`), `explanation` |
-| `map` | Pick the named region | `question`, `regions` (≥3), `correctRegion`, `explanation`, optional `mapHint` |
+| `map` | Pick the named region (or, with `tapMap: true`, tap the country on a world map) | `question`, `regions` (≥3), `correctRegion`, `explanation`, optional `mapHint`, optional `tapMap` |
 | `matching` | Match pairs | `question`, `pairs` (≥3), `explanation` |
 | `fill-blank` | Complete the sentence (`___` marks the blank) | `question`, `answer`, `explanation`, optional `alternatives` |
 | `listen` | Hear a name, pick the word | `question`, `word`, `pronunciation`, `lang` (BCP 47, e.g. `el-GR`), `options`, `correctIndex`, `explanation` |
@@ -122,6 +122,9 @@ caption and a credit. Prefer public-domain images, and always credit
 them — the `credit` field is shown under the picture.
 
 ## How to write good lessons
+
+The first lessons of Rome and Greece are the baseline. See [LESSON_STANDARD.md](LESSON_STANDARD.md)
+for the full bar and the taught-before-tested rules that the tests enforce.
 
 - **Write it like a story, not a textbook.** Short sentences, vivid
   details, one idea at a time. A reading step should be one or two short
@@ -148,6 +151,22 @@ The validator checks the schema, that the pack id matches the folder,
 that every referenced image exists, and that all ids are unique. It
 prints every problem it finds and exits non-zero on failure. Run it
 before you submit — and run it again after every edit.
+
+## The demo's bundled copies
+
+The GitHub Pages demo has no server, so it loads a bundled copy of every
+pack from `src/data/civilizations/<id>.json`. Those copies are generated,
+never edited by hand:
+
+```sh
+npm run sync-packs    # rewrite every bundled copy from packs/
+npm run check-packs   # fail if a copy is out of date (CI runs this)
+```
+
+`npm run dev`, `npm run build` and `npm test` sync the copies first, so a
+local session never runs on a stale copy, and CI fails a pull request that
+changes a pack without its copy. A pack that fails validation is never
+copied: the demo keeps its last good copy.
 
 ## Test it locally
 

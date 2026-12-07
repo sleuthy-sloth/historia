@@ -121,6 +121,8 @@ export const mapStepSchema = z
     regions: z.array(z.string().min(1)).min(3),
     correctRegion: z.string().min(1),
     mapHint: z.string().optional(),
+    /** Tap the country on a world map; correctRegion is its map-data name, e.g. "Egypt". */
+    tapMap: z.boolean().optional(),
     explanation: z.string().min(1),
   })
   .refine((s) => s.regions.includes(s.correctRegion), {

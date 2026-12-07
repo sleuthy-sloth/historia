@@ -10,6 +10,7 @@ import { useSyncExternalStore } from 'react'
  * - mascotChatter: when off, mascots still show their portraits but stop
  *   talking (no speech bubbles).
  * - sound: when off, listen steps show the word instead of speaking it.
+ * - showStreak: when on, Home shows how many days in a row you have learned something.
  */
 
 export type TextSize = 'comfortable' | 'large'
@@ -19,6 +20,7 @@ export interface AppSettings {
   reduceMotion: boolean
   mascotChatter: boolean
   sound: boolean
+  showStreak: boolean
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -26,6 +28,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   reduceMotion: false,
   mascotChatter: true,
   sound: true,
+  showStreak: false,
 }
 
 export const SETTINGS_STORAGE_KEY = 'historia.settings.v1'
@@ -61,6 +64,7 @@ function sanitize(partial: Partial<AppSettings>): AppSettings {
     reduceMotion: typeof partial.reduceMotion === 'boolean' ? partial.reduceMotion : prefersReducedMotion(),
     mascotChatter: typeof partial.mascotChatter === 'boolean' ? partial.mascotChatter : true,
     sound: typeof partial.sound === 'boolean' ? partial.sound : true,
+    showStreak: typeof partial.showStreak === 'boolean' ? partial.showStreak : false,
   }
 }
 

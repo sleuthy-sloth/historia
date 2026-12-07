@@ -24,7 +24,7 @@
               "kind": "reading",
               "id": "rome-1-1-r1",
               "title": "A City on the Tiber",
-              "body": "Long ago, so the Romans told it, twin brothers named Romulus and Remus were left to die on the banks of the River Tiber. A she-wolf found them and nursed them until a shepherd took them in. Grown up, Romulus founded a city on the Palatine Hill — and, in the darker version of the story, killed his brother for mocking its walls. The Romans dated the founding of their city to 753 BCE, and they kept count of the years from that day.",
+              "body": "Long ago, so the Romans told it, twin brothers named Romulus and Remus were left to die on the bank of the River Tiber. A she-wolf found them and nursed them until a shepherd carried them home. Grown up, Romulus chose the Palatine Hill and began to build a city there. Remus mocked its low walls, and in the darker version of the story Romulus killed him for it. The city took its founder's name. The Romans dated the founding to 753 BCE.",
               "image": {
                 "caption": "The Capitoline Wolf nursing Romulus and Remus — the most famous image of Rome's founding legend.",
                 "credit": "Wikimedia Commons, public domain",
@@ -33,93 +33,78 @@
             },
             {
               "conceptId": "rome-founded-753",
-              "correctIndex": 0,
-              "explanation": "Roman tradition dates the founding to 753 BCE. Historians treat the date as traditional rather than proven, but archaeology confirms a settlement on the Palatine Hill around that time.",
+              "correctIndex": 2,
+              "explanation": "Roman tradition dates the founding to 753 BCE. Historians treat it as a traditional date rather than a proven one, but excavations on the Palatine Hill have found remains of early huts from around the eighth century BCE.",
               "id": "rome-1-1-q1",
               "kind": "multiple-choice",
-              "options": [
-                "753 BCE",
-                "509 BCE",
-                "44 BCE",
-                "1000 BCE"
-              ],
+              "options": ["509 BCE", "44 BCE", "753 BCE", "1000 BCE"],
               "question": "In what year was Rome traditionally founded?"
             },
             {
-              "answer": true,
-              "explanation": "True. The legend says a she-wolf nursed the abandoned twins until a shepherd found them. The bronze Capitoline Wolf became one of Rome's most famous symbols.",
-              "id": "rome-1-1-q2",
-              "kind": "true-false",
-              "statement": "According to Roman legend, Romulus and Remus were raised by a she-wolf."
-            },
-            {
+              "conceptId": "rome-founded-753",
               "events": [
-                {
-                  "label": "Romulus and Remus are left on the banks of the Tiber",
-                  "year": "before 753 BCE"
-                },
-                {
-                  "label": "A she-wolf finds and nurses the twins",
-                  "year": "before 753 BCE"
-                },
-                {
-                  "label": "A shepherd takes the twins in",
-                  "year": "before 753 BCE"
-                },
-                {
-                  "label": "Romulus founds a city on the Palatine Hill",
-                  "year": "753 BCE"
-                }
+                { "label": "Romulus and Remus are left on the bank of the Tiber", "year": "before 753 BCE" },
+                { "label": "A she-wolf finds and nurses the twins", "year": "before 753 BCE" },
+                { "label": "A shepherd takes the twins home", "year": "before 753 BCE" },
+                { "label": "Romulus founds a city on the Palatine Hill", "year": "753 BCE" }
               ],
-              "explanation": "The legend runs in order: the twins are left on the Tiber, a she-wolf nurses them, a shepherd takes them in, and grown up, Romulus founds his city on the Palatine Hill in 753 BCE.",
-              "id": "rome-1-1-q3",
+              "explanation": "In the legend, the twins are left on the Tiber, a she-wolf nurses them, a shepherd takes them in, and grown up, Romulus founds his city on the Palatine Hill in 753 BCE.",
+              "id": "rome-1-1-q2",
               "kind": "ordering",
-              "question": "Put these events in order, earliest first."
-            },
-            {
-              "answer": "Romulus",
-              "explanation": "Romulus — who, in the legend, then killed his brother Remus and named the city after himself.",
-              "id": "rome-1-1-q6",
-              "kind": "fill-blank",
-              "question": "According to legend, Rome was founded by the twins ___ and Remus."
+              "question": "Put the legend's events in order, earliest first."
             },
             {
               "kind": "reading",
               "id": "rome-1-1-r2",
               "title": "The Truth Behind the Legend",
-              "body": "The truth behind the legend is less dramatic but just as interesting. Rome grew up where the Tiber could be crossed on foot, on hills that were easy to defend, in the middle of Italy, in the region of Latium. Its first rulers were kings — seven of them, according to tradition — and its neighbours, the Etruscans to the north, taught the young city how to build, write, and govern."
+              "body": "The legend is a story, but the place is real. Rome grew up in Latium, in central Italy, where the River Tiber could be crossed on foot and the hills were easy to defend. Its first rulers were kings, seven of them according to tradition, and the last was Tarquin the Proud. Its neighbours, the Etruscans to the north, taught the young city to build, to write, and to govern. Excavations on the Palatine Hill have found traces of early huts from around the eighth century BCE, so the story is anchored in something real. The village on the hill would grow into the city that ruled Italy, and then the Mediterranean."
             },
             {
-              "conceptId": "rome-seven-kings",
-              "correctRegion": "On the Tiber River in Latium",
-              "explanation": "Rome grew up on the hills beside the River Tiber, in the region of Latium in central Italy — a spot where the river could be crossed on foot and the hills were easy to defend.",
-              "id": "rome-1-1-q4",
+              "correctRegion": "Italy",
+              "explanation": "Rome stands on the Tiber in Latium, in central Italy, on the peninsula shaped like a boot.",
+              "id": "rome-1-1-q3",
               "kind": "map",
-              "mapHint": "Think about the river the city is named beside, in central Italy.",
-              "question": "Where did Rome begin?",
-              "regions": [
-                "On the Tiber River in Latium",
-                "On the Nile delta in Egypt",
-                "On the island of Crete",
-                "On the coast of North Africa"
-              ]
+              "mapHint": "Look for the boot-shaped peninsula in the middle of the Mediterranean.",
+              "question": "Tap the country where Rome began.",
+              "regions": ["Italy", "Greece", "Tunisia", "Egypt"],
+              "tapMap": true
+            },
+            {
+              "answer": false,
+              "explanation": "False. Rome lay inland, on the Tiber, a short way up the river from the sea.",
+              "id": "rome-1-1-q4",
+              "kind": "true-false",
+              "statement": "Rome grew up on the coast, beside the open sea."
             },
             {
               "conceptId": "rome-seven-kings",
-              "correctIndex": 0,
-              "explanation": "Tradition counts seven kings of Rome, from Romulus to Tarquin the Proud, before the monarchy was overthrown and the Republic began.",
+              "correctIndex": 1,
+              "explanation": "Tradition counts seven kings, from Romulus to Tarquin the Proud, before the Republic began in 509 BCE.",
               "id": "rome-1-1-q5",
               "kind": "multiple-choice",
-              "options": [
-                "Seven kings",
-                "The Senate",
-                "Two consuls",
-                "An emperor"
-              ],
-              "question": "Who ruled Rome first, before the Republic?"
+              "options": ["Three", "Seven", "Twelve", "Nine"],
+              "question": "According to tradition, how many kings ruled Rome before the Republic?"
+            },
+            {
+              "answer": "Romulus",
+              "explanation": "Romulus founded the city on the Palatine Hill. In the darker version of the legend he killed his brother.",
+              "id": "rome-1-1-q6",
+              "kind": "fill-blank",
+              "question": "According to legend, the twin who founded Rome and gave it his name was ___."
+            },
+            {
+              "correctIndex": 1,
+              "explanation": "The Palatine Hill, where Romulus founded the city. Its name is linked to the English word 'palace'.",
+              "id": "rome-1-1-q7",
+              "kind": "listen",
+              "lang": "en-US",
+              "options": ["Capitoline", "Palatine", "Aventine", "Quirinal"],
+              "pronunciation": "PAL-uh-tine",
+              "question": "Listen to the name, then pick the word you heard.",
+              "word": "Palatine"
             }
           ],
-          "summary": "Twin brothers, a she-wolf, and seven kings: how Rome began.",
+          "summary": "Twin brothers, a she-wolf, a hill, and seven kings: how Rome began.",
           "title": "The Founding of Rome"
         },
         {
@@ -882,17 +867,204 @@
     {
       "endYear": -27,
       "id": "rome-3",
-      "lessons": [],
+      "lessons": [
+        {
+          "concepts": [
+            { "answer": "The Rubicon", "id": "rome-rubicon", "prompt": "Which river did Caesar cross to march on Rome?" },
+            { "answer": "44 BCE", "id": "rome-caesar-44", "prompt": "In what year was Julius Caesar killed in the Senate?" }
+          ],
+          "id": "rome-3-1",
+          "steps": [
+            {
+              "body": "By the 50s BCE, Rome's great generals were rivals. Julius Caesar spent almost a decade commanding legions in Gaul, and his victories made him rich and loved by his soldiers. His old ally Pompey had grown powerful in Rome itself. The Senate ordered Caesar to give up his army and return to the city as a private citizen. Caesar's legions waited in northern Italy, at the little river Rubicon, which marked the border of his province. In 49 BCE he led his men across it. Legend says he cried, 'The die is cast!' Rome was at war with itself.",
+              "id": "rome-3-1-r1",
+              "kind": "reading",
+              "title": "A River and a Choice"
+            },
+            {
+              "conceptId": "rome-rubicon",
+              "correctIndex": 0,
+              "explanation": "Julius Caesar led his legions across the Rubicon in 49 BCE, and the crossing started a civil war.",
+              "id": "rome-3-1-q1",
+              "kind": "multiple-choice",
+              "options": ["Julius Caesar", "Hannibal", "Scipio", "Augustus"],
+              "question": "Which general led his army across the Rubicon into Italy?"
+            },
+            {
+              "body": "Pompey fled east, and Caesar followed him. At Pharsalus, in Greece, Caesar defeated Pompey's army in 48 BCE. Pompey was murdered in Egypt, and Caesar became the most powerful man in the Roman world. He was made dictator, and in 44 BCE he was named dictator for life. Many senators feared that the Republic was over. On the Ides of March, 44 BCE, a group of senators stabbed Caesar to death in the Senate.",
+              "id": "rome-3-1-r2",
+              "kind": "reading",
+              "title": "The Dictator Falls"
+            },
+            {
+              "explanation": "Caesar crossed the Rubicon in 49 BCE, beat Pompey at Pharsalus in 48 BCE, and was killed in the Senate in 44 BCE.",
+              "events": [
+                { "label": "Caesar crosses the Rubicon", "year": "49 BCE" },
+                { "label": "Caesar defeats Pompey at Pharsalus", "year": "48 BCE" },
+                { "label": "Caesar is killed in the Senate", "year": "44 BCE" }
+              ],
+              "id": "rome-3-1-q2",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
+            },
+            {
+              "answer": true,
+              "explanation": "True. Caesar was stabbed to death on the Ides of March, 44 BCE, by senators who feared he meant to rule as a king.",
+              "conceptId": "rome-caesar-44",
+              "id": "rome-3-1-q3",
+              "kind": "true-false",
+              "statement": "Julius Caesar was killed in the Roman Senate in 44 BCE."
+            },
+            {
+              "explanation": "The Rubicon was the border Caesar crossed; Pompey was his former ally turned rival; Pharsalus was his decisive victory of 48 BCE.",
+              "id": "rome-3-1-q4",
+              "kind": "matching",
+              "pairs": [
+                { "left": "Rubicon", "right": "The river that marked Caesar's border" },
+                { "left": "Pompey", "right": "Caesar's former ally and rival" },
+                { "left": "Pharsalus", "right": "The battle Caesar won in 48 BCE" },
+                { "left": "Caesar", "right": "The dictator killed in the Senate" }
+              ],
+              "question": "Match each name or place to its role."
+            },
+            {
+              "correctRegion": "Italy",
+              "explanation": "The Rubicon is a small river in northern Italy, the border between Caesar's province and Italy itself.",
+              "id": "rome-3-1-q5",
+              "kind": "map",
+              "mapHint": "Find the country that Rome itself stands in.",
+              "question": "Tap the country the Rubicon river flows through.",
+              "regions": ["Italy", "Greece", "Tunisia", "Spain"],
+              "tapMap": true
+            },
+            {
+              "alternatives": ["senate house"],
+              "answer": "Senate",
+              "explanation": "Caesar was killed in the Senate House on the Ides of March, 44 BCE.",
+              "id": "rome-3-1-q6",
+              "kind": "fill-blank",
+              "question": "On the Ides of March, Caesar was stabbed to death in the ___."
+            },
+            {
+              "correctIndex": 0,
+              "explanation": "Pharsalus, the battle in Greece where Caesar beat Pompey in 48 BCE.",
+              "id": "rome-3-1-q7",
+              "kind": "listen",
+              "lang": "el-GR",
+              "options": ["Pharsalus", "Pharos", "Palatine", "Pergamum"],
+              "pronunciation": "far-SAH-lus",
+              "question": "Listen to the name, then pick the word you heard.",
+              "word": "Pharsalus"
+            }
+          ],
+          "summary": "A general, a river, and the decision that ended the Republic.",
+          "title": "Caesar Crosses the Rubicon"
+        }
+      ],
       "startYear": -133,
-      "summary": "Reformers, generals, and civil wars tear the Republic apart — and Julius Caesar crosses the Rubicon. (Lessons coming in a future content pack.)",
+      "summary": "Reformers, generals, and civil wars tear the Republic apart — and Julius Caesar crosses the Rubicon.",
       "title": "The Late Republic"
     },
     {
       "endYear": 180,
       "id": "rome-4",
-      "lessons": [],
+      "lessons": [
+        {
+          "concepts": [
+            { "answer": "Octavian, later Augustus", "id": "rome-actium-31", "prompt": "Who won the sea battle of Actium?" },
+            { "answer": "Pax Romana", "id": "rome-pax-romana", "prompt": "What is the Roman peace of about two centuries called?" }
+          ],
+          "id": "rome-4-1",
+          "steps": [
+            {
+              "body": "After Caesar's murder, the Republic was torn apart by more civil wars. Caesar's heir, a young man named Octavian, first allied with Mark Antony and then fought him. In 31 BCE, at the sea battle of Actium off the western coast of Greece, Octavian's fleet defeated Antony and Queen Cleopatra of Egypt. Egypt became a Roman province the following year. In 27 BCE the Senate gave Octavian a new name: Augustus, the revered one. He kept the forms of the Republic, so the Senate still met and the consuls still served, but he held the real power.",
+              "id": "rome-4-1-r1",
+              "kind": "reading",
+              "title": "The Last Civil War"
+            },
+            {
+              "conceptId": "rome-actium-31",
+              "correctIndex": 0,
+              "explanation": "Octavian's fleet won at Actium in 31 BCE. He later took the name Augustus.",
+              "id": "rome-4-1-q1",
+              "kind": "multiple-choice",
+              "options": ["Octavian", "Pompey", "Brutus", "Hannibal"],
+              "question": "Who defeated Antony and Cleopatra at Actium?"
+            },
+            {
+              "body": "Augustus ruled for more than forty years, until his death in 14 CE. He rebuilt Rome in marble, created a fire brigade and a night watch for the city, and set the frontiers along great rivers such as the Rhine and the Danube. Historians call this long peace the Pax Romana, the Roman peace. For about two centuries most people in the empire lived without large wars at their door, and trade and building flourished across Italy and the provinces, from Britain to Egypt.",
+              "id": "rome-4-1-r2",
+              "kind": "reading",
+              "title": "Two Centuries of Peace"
+            },
+            {
+              "explanation": "Octavian won at Actium (31 BCE), Egypt became a province (30 BCE), the Senate gave him the name Augustus (27 BCE), and he died in 14 CE.",
+              "events": [
+                { "label": "Octavian defeats Antony at Actium", "year": "31 BCE" },
+                { "label": "Egypt becomes a Roman province", "year": "30 BCE" },
+                { "label": "The Senate names Octavian Augustus", "year": "27 BCE" },
+                { "label": "Augustus dies", "year": "14 CE" }
+              ],
+              "id": "rome-4-1-q2",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
+            },
+            {
+              "answer": true,
+              "explanation": "True. The Senate and the consuls continued, but Augustus controlled the army and the decisions that mattered.",
+              "id": "rome-4-1-q3",
+              "kind": "true-false",
+              "statement": "Augustus kept the forms of the Republic while holding real power."
+            },
+            {
+              "explanation": "Actium ended the civil wars, Mark Antony lost with Cleopatra, Pax Romana named the long peace, and Augustus was the name given in 27 BCE.",
+              "id": "rome-4-1-q4",
+              "kind": "matching",
+              "pairs": [
+                { "left": "Actium", "right": "The sea battle that ended the civil wars" },
+                { "left": "Mark Antony", "right": "Lost to Octavian, along with Cleopatra" },
+                { "left": "Pax Romana", "right": "The Roman peace of about two centuries" },
+                { "left": "Augustus", "right": "The revered name given in 27 BCE" }
+              ],
+              "question": "Match each name or term to its meaning."
+            },
+            {
+              "correctRegion": "Italy",
+              "explanation": "Rome stands in Italy, and Augustus made it the capital of an empire that stretched across the Mediterranean.",
+              "id": "rome-4-1-q5",
+              "kind": "map",
+              "mapHint": "The capital of the empire, on a peninsula in the middle of the Mediterranean.",
+              "question": "Tap the country where Rome stands.",
+              "regions": ["Italy", "Greece", "Tunisia", "Egypt"],
+              "tapMap": true
+            },
+            {
+              "alternatives": ["Roman peace"],
+              "answer": "Pax Romana",
+              "explanation": "The Pax Romana, or Roman peace, lasted roughly from Augustus until the late second century.",
+              "conceptId": "rome-pax-romana",
+              "id": "rome-4-1-q6",
+              "kind": "fill-blank",
+              "question": "The Roman peace of about two centuries is called the ___."
+            },
+            {
+              "correctIndex": 0,
+              "explanation": "Actium, the sea battle off western Greece where Octavian defeated Antony and Cleopatra.",
+              "id": "rome-4-1-q7",
+              "kind": "listen",
+              "lang": "el-GR",
+              "options": ["Actium", "Antium", "Ostia", "Arretium"],
+              "pronunciation": "AK-tee-um",
+              "question": "Listen to the name, then pick the word you heard.",
+              "word": "Actium"
+            }
+          ],
+          "summary": "Octavian wins the civil wars, takes the name Augustus, and begins two centuries of peace.",
+          "title": "Augustus and the Peace"
+        }
+      ],
       "startYear": -27,
-      "summary": "Augustus founds the Empire; the Pax Romana brings two centuries of peace and building. (Lessons coming in a future content pack.)",
+      "summary": "Augustus founds the Empire; the Pax Romana brings two centuries of peace and building.",
       "title": "The Empire at Its Height"
     },
     {
@@ -925,7 +1097,7 @@
       "From village to empire — and you're walking the whole road."
     ]
   },
-  "packVersion": "1.0.0",
+  "packVersion": "1.1.0",
   "author": "Historia",
   "license": "CC BY-SA 4.0",
   "description": "Walk Rome’s whole story, from twin brothers and a she-wolf to the fall of the West."

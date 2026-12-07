@@ -334,6 +334,12 @@ export default function Settings() {
             label="Sound"
             hint="When off, listen steps show the word instead of speaking it."
           />
+          <Toggle
+            checked={settings.showStreak}
+            onChange={(next) => updateSettings({ showStreak: next })}
+            label="Day streak"
+            hint="Shows how many days in a row you have learned something. Off by default."
+          />
         </div>
       </Section>
 

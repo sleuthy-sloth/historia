@@ -4,7 +4,9 @@ import GrowingPath from '../components/GrowingPath'
 import Mascot from '../components/Mascot'
 import { setActiveCiv, useActiveCiv } from '../lib/activeCiv'
 import { getCivilization, heroImageUrl, lessonCount, mascotImageUrl, usePacks } from '../lib/content'
-import { getDueConcepts } from '../lib/db'
+import { getActivityTimes, getDueConcepts, type LessonCompletion } from '../lib/db'
+import { useSettings } from '../lib/settings'
+import { currentStreak } from '../lib/streak'
 import { useCompletions } from '../lib/useProgress'
 import { countKeyIdeas } from './KeyIdeas'
 
@@ -24,6 +26,26 @@ function KeyIdeasCard({ ideaCount }: { ideaCount: number }) {
         Browse →
       </span>
     </Link>
+  )
+}
+
+/** Optional day streak (Settings > Day streak). Off by default; computed from stored activity, nothing new is saved. */
+function StreakChip({ completions }: { completions: Map<string, LessonCompletion> }) {
+  const { showStreak } = useSettings()
+  const [days, setDays] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (!showStreak) return
+    void getActivityTimes().then((times) => setDays(currentStreak(times)))
+  }, [showStreak, completions])
+
+  if (!showStreak || days === null) return null
+  return (
+    <p className="mb-5 text-sm font-semibold text-rust">
+      {days > 0
+        ? `${days} ${days === 1 ? 'day' : 'days'} in a row. Keep it going.`
+        : 'Learn something today to start a day streak.'}
+    </p>
   )
 }
 
@@ -58,6 +80,7 @@ export default function Home() {
           </p>
         </header>
 
+        <StreakChip completions={completions} />
         <h2 className="mb-3 font-serif text-2xl font-bold text-ink">Which civilization calls to you?</h2>
         {loading ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-busy="true">
@@ -202,6 +225,8 @@ export default function Home() {
           })}
         </div>
       </section>
+
+      <StreakChip completions={completions} />
 
       {dueCount > 0 && (
         <Link to="/review" className="card mb-6 flex items-center justify-between px-5 py-4">

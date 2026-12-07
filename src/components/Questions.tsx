@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import CountryMap from './CountryMap'
 import { seededShuffle, type Answer } from '../lib/engine'
+import { loadCountries, type Country } from '../lib/geo'
 import { speak, speechSupported } from '../lib/speech'
 import { useSettings } from '../lib/settings'
 import type {
@@ -143,31 +145,63 @@ function Ordering({ step, submitted, onSubmit }: QuestionProps & { step: Orderin
 
 function MapPick({ step, submitted, onSubmit }: QuestionProps & { step: MapStep }) {
   const [selected, setSelected] = useState<string | null>(null)
+  const [countries, setCountries] = useState<Country[] | null>(null)
+  const [mapFailed, setMapFailed] = useState(false)
+
+  useEffect(() => {
+    if (!step.tapMap) return
+    let current = true
+    loadCountries(`${import.meta.env.BASE_URL}geo/world-countries.geojson`)
+      .then((list) => {
+        if (current) setCountries(list)
+      })
+      .catch(() => {
+        if (current) setMapFailed(true)
+      })
+    return () => {
+      current = false
+    }
+  }, [step.tapMap])
+
+  // A tap-map question falls back to the region buttons if the map data does not load.
+  const useTapMap = step.tapMap && !mapFailed
   return (
     <div>
       {step.mapHint && <p className="mb-3 text-sm italic text-ink-soft">{step.mapHint}</p>}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {step.regions.map((region) => {
-          const state: 'idle' | 'correct' | 'wrong' = !submitted
-            ? 'idle'
-            : region === step.correctRegion
-              ? 'correct'
-              : region === selected
-                ? 'wrong'
-                : 'idle'
-          return (
-            <button
-              key={region}
-              type="button"
-              disabled={submitted}
-              onClick={() => setSelected(region)}
-              className={optionClass(selected === region, state)}
-            >
-              {region}
-            </button>
-          )
-        })}
-      </div>
+      {useTapMap && countries ? (
+        <CountryMap
+          countries={countries}
+          selected={selected}
+          correct={step.correctRegion}
+          submitted={submitted}
+          onPick={setSelected}
+        />
+      ) : !useTapMap ? (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {step.regions.map((region) => {
+            const state: 'idle' | 'correct' | 'wrong' = !submitted
+              ? 'idle'
+              : region === step.correctRegion
+                ? 'correct'
+                : region === selected
+                  ? 'wrong'
+                  : 'idle'
+            return (
+              <button
+                key={region}
+                type="button"
+                disabled={submitted}
+                onClick={() => setSelected(region)}
+                className={optionClass(selected === region, state)}
+              >
+                {region}
+              </button>
+            )
+          })}
+        </div>
+      ) : (
+        <p className="text-sm text-ink-faint">Loading the map…</p>
+      )}
       {!submitted && <CheckButton disabled={selected === null} onClick={() => onSubmit({ kind: 'map', region: selected! })} />}
     </div>
   )

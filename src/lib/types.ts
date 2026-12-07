@@ -90,6 +90,12 @@ export const mapStepSchema = z
     correctRegion: z.string().min(1),
     /** Optional geography hint, e.g. "Think about where the Nile delta meets the sea." */
     mapHint: z.string().optional(),
+    /**
+     * Ask the learner to tap the country on a world map instead of picking a
+     * name. Then correctRegion must be that country's name as the map data
+     * spells it, e.g. "Egypt". Without map data, the region buttons are shown.
+     */
+    tapMap: z.boolean().optional(),
     explanation: z.string().min(1),
   })
   .refine((s) => s.regions.includes(s.correctRegion), {

@@ -17,6 +17,10 @@ jobs:
           cache: npm
       - name: Install frontend dependencies
         run: npm ci
+      # Before any npm test/build: those sync the bundled demo copies
+      # first, which would rewrite a stale copy and hide the drift.
+      - name: Check the demo packs match packs/
+        run: npm run check-packs
       - name: Frontend tests
         run: npm test
       - name: Frontend typecheck

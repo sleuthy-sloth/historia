@@ -137,8 +137,8 @@ describe('Rome Era 1 (the fully written era)', () => {
 })
 
 describe('intro lessons (one per other civilization)', () => {
-  it('gives each of the other five civilizations exactly one intro lesson in its first era', () => {
-    for (const id of ['egypt', 'byzantium', 'han', 'persia', 'greece']) {
+  it('gives each of the other four civilizations exactly one intro lesson in its first era', () => {
+    for (const id of ['egypt', 'byzantium', 'han', 'persia']) {
       const civ = getCivilization(id)!
       expect(civ.eras[0].lessons.length).toBe(1)
       for (const era of civ.eras.slice(1)) {

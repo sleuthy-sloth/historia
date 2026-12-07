@@ -45,6 +45,7 @@ describe('settings store', () => {
     expect(settings.textSize).toBe('comfortable')
     expect(settings.mascotChatter).toBe(true)
     expect(settings.sound).toBe(true)
+    expect(settings.showStreak).toBe(false)
     expect(settings.reduceMotion).toBe(false)
   })
 
@@ -79,10 +80,10 @@ describe('settings store', () => {
   it('applies text size and reduce motion as root classes', () => {
     const toggle = vi.fn()
     vi.stubGlobal('document', { documentElement: { classList: { toggle } } })
-    applySettings({ textSize: 'large', reduceMotion: true, mascotChatter: true, sound: true })
+    applySettings({ textSize: 'large', reduceMotion: true, mascotChatter: true, sound: true, showStreak: false })
     expect(toggle).toHaveBeenCalledWith('text-size-large', true)
     expect(toggle).toHaveBeenCalledWith('reduce-motion', true)
-    applySettings({ textSize: 'comfortable', reduceMotion: false, mascotChatter: true, sound: true })
+    applySettings({ textSize: 'comfortable', reduceMotion: false, mascotChatter: true, sound: true, showStreak: false })
     expect(toggle).toHaveBeenCalledWith('text-size-large', false)
     expect(toggle).toHaveBeenCalledWith('reduce-motion', false)
   })

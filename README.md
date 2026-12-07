@@ -124,9 +124,15 @@ npm run preview    # serve the production build
 npm test           # vitest
 npm run typecheck  # tsc --noEmit
 npm run lint       # oxlint
+npm run sync-packs # copy packs/ into the demo's bundled copies
+npm run check-packs # fail if those copies are stale (CI runs this first)
 
 cd server && npm install && npm test   # backend (Fastify + SQLite)
 ```
+
+The demo's bundled copies are generated: `dev`, `build` and `test` run
+`npm run sync-packs` first, so they are never stale in a local session, and CI
+fails a pull request that changes a pack without its copy.
 
 The self-hosted build uses `VITE_BASE=/`; the GitHub Pages demo builds with
 `VITE_BASE=/historia/`.
@@ -140,9 +146,15 @@ pack, and check it:
 npx tsx tools/validate-pack.ts packs/my-civilization
 ```
 
+The demo has no server, so it loads a copy of each pack from
+`src/data/civilizations/`. Those copies are generated — `npm run sync-packs`
+writes them from `packs/`, and every command that builds, serves or tests the
+app does that first. Never edit a copy by hand.
+
 Then open a pull request — packs are reviewed like code, and CI validates every pack
-before it can merge. The full authoring guide (format, writing style, images,
-submission) is in [docs/PACK_AUTHORING.md](docs/PACK_AUTHORING.md).
+and checks that each bundled copy still matches its pack before it can merge. The
+full authoring guide (format, writing style, images, submission) is in
+[docs/PACK_AUTHORING.md](docs/PACK_AUTHORING.md).
 
 ## Project structure
 
@@ -154,7 +166,7 @@ server/                # self-hosted backend (Fastify + SQLite)
   src/                 # auth, packs API, progress sync, static serving
   test/                # node:test suite
 src/
-  data/civilizations/  # bundled packs for the static demo (mirrors packs/)
+  data/civilizations/  # bundled packs for the static demo (generated from packs/)
   lib/
     types.ts      # content model + Zod schemas (the contract packs must satisfy)
     content.ts    # pack loading (server or bundled) + lookups
@@ -168,6 +180,7 @@ src/
   components/     # Layout, Mascot, ReadingStep, question renderers
   pages/          # Home, CivilizationIntro, CivilizationPath, LessonPlayer, Review, Settings, About
 tools/validate-pack.ts  # pack validator CLI
+tools/sync-packs.ts     # regenerate the demo's bundled packs (--check for CI)
 ```
 
 ## Content & licensing

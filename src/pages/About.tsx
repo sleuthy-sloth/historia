@@ -55,6 +55,19 @@ export default function About() {
           code job: write the pack, check it with the validator, and open a pull request — or drop
           it into your own server&rsquo;s packs folder and the path appears.
         </p>
+        <h2 className="mt-5 font-serif text-xl font-bold text-ink">Where it is going</h2>
+        <p className="mt-2 leading-relaxed text-ink-soft">
+          The plans for more lessons, review features and a world timeline are in the project roadmap.{' '}
+          <a
+            href="https://github.com/sleuthy-sloth/historia/blob/main/docs/ROADMAP.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-rust underline"
+          >
+            Read the roadmap
+          </a>
+          .
+        </p>
       </div>
 
       <div className="card mt-4 px-5 py-6">
