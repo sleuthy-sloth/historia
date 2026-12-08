@@ -18,7 +18,7 @@ describe('packs', () => {
       ['byzantium', 'egypt', 'greece', 'han', 'persia', 'rome'],
     )
     const rome = packs.find((p) => p.id === 'rome')
-    assert.equal(rome?.packVersion, '1.1.0')
+    assert.equal(rome?.packVersion, '1.2.0')
     assert.equal(rome?.mascot.name, 'Augustus')
     assert.equal(rome?.heroImage, 'images/hero.webp')
     assert.equal(rome?.mascot.image, 'images/mascot.webp')
@@ -42,7 +42,7 @@ describe('packs', () => {
     assert.equal(rome.heroImageUrl, '/packs/rome/images/hero.webp')
     assert.equal(rome.mascotImageUrl, '/packs/rome/images/mascot.webp')
     assert.equal(rome.mascotName, 'Augustus')
-    assert.equal(rome.lessons, 10)
+    assert.equal(rome.lessons, 12)
     assert.deepEqual(body.loadErrors, [])
     db.close()
   })
@@ -56,7 +56,7 @@ describe('packs', () => {
     assert.equal(body.eras.length, 5)
     assert.equal(body.heroImageUrl, '/packs/rome/images/hero.webp')
     assert.equal(body.mascot.imageUrl, '/packs/rome/images/mascot.webp')
-    assert.equal(body.packVersion, '1.1.0')
+    assert.equal(body.packVersion, '1.2.0')
 
     const missing = await app.inject({ method: 'GET', url: '/api/packs/atlantis' })
     assert.equal(missing.statusCode, 404)

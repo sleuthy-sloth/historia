@@ -959,6 +959,192 @@
           ],
           "summary": "A general, a river, and the decision that ended the Republic.",
           "title": "Caesar Crosses the Rubicon"
+        },
+        {
+          "concepts": [
+            { "answer": "133 BCE", "id": "rome-tiberius-gracchus-133", "prompt": "In what year did Tiberius Gracchus propose his land law?" },
+            { "answer": "Large estates worked by enslaved people", "id": "rome-latifundia", "prompt": "What were latifundia?" }
+          ],
+          "id": "rome-3-2",
+          "steps": [
+            {
+              "body": "By 133 BCE, Rome ruled the whole Mediterranean world — but victory had a price, and the price was paid at home. Roman soldiers had spent years away fighting abroad, and many came home to find their small farms ruined. Rich men bought up the land and worked it with enslaved people on great estates called latifundia — large estates worked by enslaved people — and there was little work left for poor citizens. In 133 BCE, a tribune named Tiberius Gracchus proposed a land law: public land held by the rich would be given to the poor. The senators who owned that land were furious — and when Gracchus stood for a second year as tribune, a mob of senators beat him to death.",
+              "id": "rome-3-2-r1",
+              "kind": "reading",
+              "title": "Trouble at Home"
+            },
+            {
+              "conceptId": "rome-tiberius-gracchus-133",
+              "correctIndex": 2,
+              "explanation": "133 BCE, when Tiberius Gracchus, a tribune, proposed giving public land to the poor.",
+              "id": "rome-3-2-q1",
+              "kind": "multiple-choice",
+              "options": ["121 BCE", "107 BCE", "133 BCE", "88 BCE"],
+              "question": "In what year did Tiberius Gracchus propose his land law?"
+            },
+            {
+              "answer": false,
+              "explanation": "False. Tiberius Gracchus was beaten to death in Rome by a mob of senators who owned the public land his law would have given away.",
+              "id": "rome-3-2-q2",
+              "kind": "true-false",
+              "statement": "Tiberius Gracchus was killed by foreign invaders while he was fighting abroad."
+            },
+            {
+              "body": "Ten years later, Tiberius's younger brother Gaius Gracchus tried again. Gaius became tribune in 123 BCE, and he went further than his brother: he passed a grain law giving cheap grain to the poor of Rome, and he planned new colonies where landless citizens could settle. But the Senate turned against him too. In 121 BCE, after riots broke out in the city, Gaius Gracchus was killed — the second Gracchus brother to die for trying to reform Rome. The Senate had beaten both brothers, but the land was still in few hands, and across Italy the great estates kept growing. Rome had learned that reform could be killed — and the next men who tried to change Rome would not come with laws. They would come with armies.",
+              "id": "rome-3-2-r2",
+              "kind": "reading",
+              "title": "A Brother Tries Again"
+            },
+            {
+              "events": [
+                { "label": "Tiberius Gracchus proposes his land law", "year": "133 BCE" },
+                { "label": "Tiberius Gracchus is beaten to death by senators", "year": "133 BCE" },
+                { "label": "Gaius Gracchus becomes tribune", "year": "123 BCE" },
+                { "label": "Gaius Gracchus is killed", "year": "121 BCE" }
+              ],
+              "explanation": "Tiberius proposed his land law in 133 BCE and was beaten to death the same year; his brother Gaius became tribune in 123 BCE and was killed in 121 BCE.",
+              "id": "rome-3-2-q3",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
+            },
+            {
+              "explanation": "Tiberius proposed the land law, Gaius passed the grain law, latifundia were the great estates, and the Senate turned against both brothers.",
+              "id": "rome-3-2-q4",
+              "kind": "matching",
+              "pairs": [
+                { "left": "Tiberius Gracchus", "right": "Tribune who proposed a land law in 133 BCE" },
+                { "left": "Gaius Gracchus", "right": "Tribune who passed a grain law in 123 BCE" },
+                { "left": "Latifundia", "right": "Large estates worked by enslaved people" },
+                { "left": "Senate", "right": "The body that turned against both brothers" }
+              ],
+              "question": "Match each person or term to its description."
+            },
+            {
+              "correctRegion": "Italy",
+              "explanation": "Rome stands in Italy, and the Gracchi brothers were tribunes of Rome.",
+              "id": "rome-3-2-q5",
+              "kind": "map",
+              "mapHint": "Rome stands on a peninsula in the middle of the Mediterranean.",
+              "question": "Tap the country where Rome stands.",
+              "regions": ["Italy", "Greece", "Tunisia", "Spain"],
+              "tapMap": true
+            },
+            {
+              "alternatives": ["latifundia"],
+              "answer": "Latifundia",
+              "conceptId": "rome-latifundia",
+              "explanation": "Latifundia — the great estates of the rich, worked by enslaved people, which left little work for poor citizens.",
+              "id": "rome-3-2-q6",
+              "kind": "fill-blank",
+              "question": "The great estates worked by enslaved people were called the ___."
+            },
+            {
+              "correctIndex": 1,
+              "explanation": "Latifundia, the great estates worked by enslaved people.",
+              "id": "rome-3-2-q7",
+              "kind": "listen",
+              "lang": "en-US",
+              "options": ["Latina", "Latifundia", "Latifunda", "Latifundum"],
+              "pronunciation": "lah-tee-FUN-dee-ah",
+              "question": "Listen to the name, then pick the word you heard.",
+              "word": "Latifundia"
+            }
+          ],
+          "summary": "Victory abroad left Rome troubled at home, and two brothers tried to fix it — and were killed for it.",
+          "title": "The Gracchi and the Land"
+        },
+        {
+          "concepts": [
+            { "answer": "107 BCE", "id": "rome-marius-107", "prompt": "In what year did Marius open the army to landless men?" },
+            { "answer": "Sulla", "id": "rome-sulla-88", "prompt": "Who was the first general to march his army on Rome?" }
+          ],
+          "id": "rome-3-3",
+          "steps": [
+            {
+              "body": "The Gracchi were dead, but the problem they had named — poor citizens in Italy with no land and no work — was still there. In 107 BCE, a general named Marius found a new use for those men: as consul, he opened the army to landless men. Rome's army became professional. Soldiers now served for years, and they were promised land when they retired — veterans who had fought for their general, and who looked to him, not to the Senate, for their reward. Armies were no longer loyal to Rome first. They were loyal to their general.",
+              "id": "rome-3-3-r1",
+              "kind": "reading",
+              "title": "A New Kind of Army"
+            },
+            {
+              "conceptId": "rome-marius-107",
+              "correctIndex": 3,
+              "explanation": "107 BCE, when Marius, as consul, opened the army to landless men and made it professional.",
+              "id": "rome-3-3-q1",
+              "kind": "multiple-choice",
+              "options": ["133 BCE", "88 BCE", "121 BCE", "107 BCE"],
+              "question": "In what year did Marius open the army to landless men?"
+            },
+            {
+              "answer": false,
+              "explanation": "False. Marius's soldiers were loyal to their general, who had promised them land when they retired.",
+              "id": "rome-3-3-q2",
+              "kind": "true-false",
+              "statement": "Marius's soldiers were loyal to the Senate above all."
+            },
+            {
+              "body": "Marius's rival was a general named Sulla. When Sulla was given command of a war in the east and Marius had it taken from him, Sulla did something no Roman general had ever done: in 88 BCE, he marched his army on Rome itself. The city fell to its own legions. Civil war followed, and Sulla won it. In 82 BCE he made himself dictator, and he published proscriptions — lists of enemies marked for death — under which thousands were killed and their property seized. Sulla retired from power in 79 BCE, but the lesson was learned: a general with a loyal army could take Rome.",
+              "id": "rome-3-3-r2",
+              "kind": "reading",
+              "title": "Sulla Marches on Rome"
+            },
+            {
+              "events": [
+                { "label": "Marius opens the army to landless men", "year": "107 BCE" },
+                { "label": "Sulla marches his army on Rome", "year": "88 BCE" },
+                { "label": "Sulla becomes dictator", "year": "82 BCE" },
+                { "label": "Sulla retires from power", "year": "79 BCE" }
+              ],
+              "explanation": "Marius reformed the army in 107 BCE; Sulla marched on Rome in 88 BCE, became dictator in 82 BCE, and retired in 79 BCE.",
+              "id": "rome-3-3-q3",
+              "kind": "ordering",
+              "question": "Put these events in order, earliest first."
+            },
+            {
+              "explanation": "Marius opened the army to the landless, Sulla marched on Rome, proscriptions were death lists, and veterans were soldiers promised land on retirement.",
+              "id": "rome-3-3-q4",
+              "kind": "matching",
+              "pairs": [
+                { "left": "Marius", "right": "General who opened the army to landless men" },
+                { "left": "Sulla", "right": "General who marched his army on Rome" },
+                { "left": "Proscriptions", "right": "Lists of enemies marked for death" },
+                { "left": "Veterans", "right": "Soldiers promised land when they retired" }
+              ],
+              "question": "Match each person or term to its description."
+            },
+            {
+              "correctRegion": "Italy",
+              "explanation": "Sulla marched his army on Rome, in Italy — the first general ever to do so.",
+              "id": "rome-3-3-q5",
+              "kind": "map",
+              "mapHint": "Sulla marched on Rome itself.",
+              "question": "Tap the country Sulla marched his army into.",
+              "regions": ["Italy", "Greece", "Tunisia", "Spain"],
+              "tapMap": true
+            },
+            {
+              "alternatives": [],
+              "answer": "Sulla",
+              "conceptId": "rome-sulla-88",
+              "explanation": "Sulla — in 88 BCE he marched his legions on Rome itself, the first general ever to do so.",
+              "id": "rome-3-3-q6",
+              "kind": "fill-blank",
+              "question": "The first general to march his army on Rome was ___."
+            },
+            {
+              "correctIndex": 1,
+              "explanation": "Proscriptions, Sulla's lists of enemies marked for death.",
+              "id": "rome-3-3-q7",
+              "kind": "listen",
+              "lang": "en-US",
+              "options": ["Prescriptions", "Proscriptions", "Proscribing", "Proscriptors"],
+              "pronunciation": "pro-SKRIP-shunz",
+              "question": "Listen to the name, then pick the word you heard.",
+              "word": "Proscriptions"
+            }
+          ],
+          "summary": "Marius rebuilt the army — and Sulla showed what a general with a loyal army could do to Rome itself.",
+          "title": "Generals Take Over"
         }
       ],
       "startYear": -133,
@@ -1097,7 +1283,7 @@
       "From village to empire — and you're walking the whole road."
     ]
   },
-  "packVersion": "1.1.0",
+  "packVersion": "1.2.0",
   "author": "Historia",
   "license": "CC BY-SA 4.0",
   "description": "Walk Rome’s whole story, from twin brothers and a she-wolf to the fall of the West."

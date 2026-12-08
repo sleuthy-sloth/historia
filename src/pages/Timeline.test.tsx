@@ -35,7 +35,7 @@ describe('Timeline page', () => {
     expect(html).toContain('You are here')
     expect(html).toContain('Ahead')
     expect(html).toContain('Your journey so far: 753 BCE – 264 BCE')
-    expect(html).toContain('0 of 10 lessons complete')
+    expect(html).toContain('0 of 12 lessons complete')
   })
 
   it('current era links to its first unfinished lesson; future eras are not links', () => {

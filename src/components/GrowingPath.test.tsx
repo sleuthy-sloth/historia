@@ -70,7 +70,7 @@ describe('GrowingPath', () => {
     expect(html).toContain('Kingdom &amp; Early Republic')
     expect(html).toContain('The Founding of Rome')
     expect(html).toContain('Your journey so far: 753 BCE – 264 BCE')
-    expect(html).toContain('0 of 10 lessons complete')
+    expect(html).toContain('0 of 12 lessons complete')
     // Future eras: listed in the ahead strip, with no lesson nodes.
     expect(html).toContain('The centuries ahead')
     expect(html).toContain('Punic Wars &amp; the Mediterranean')
